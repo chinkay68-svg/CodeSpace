@@ -500,14 +500,18 @@ footer p {
     <div class="logo">CodeSpace</div>
 
     <nav>
-        <a href="#about">About</a>
-        <a href="#learn">Learn</a>
-        <a href="#started">Get Started</a>
+    <a href="#about">About</a>
+    <a href="#learn">Learn</a>
+    <a href="#started">Get Started</a>
 
-        <button class="dark-btn" onclick="toggleDarkMode()">
-            ☾
-        </button>
-    </nav>
+    <button id="logoutBtn" class="dark-btn">
+        Logout
+    </button>
+
+    <button class="dark-btn" onclick="toggleDarkMode()">
+        ☾
+    </button>
+</nav>
 
 </header>
 
@@ -870,7 +874,6 @@ if ("serviceWorker" in navigator) {
 </script>
 
   <script>
-let deferredPrompt;
 
 const installBtn = document.getElementById("installBtn");
 
@@ -898,6 +901,41 @@ window.addEventListener("appinstalled", () => {
     installBtn.hidden = true;
 });
   </script>
+
+  
+<script type="module">
+import { auth } from "./firebase.js";
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const logoutBtn = document.getElementById("logoutBtn");
+
+onAuthStateChanged(auth, (user) => {
+
+    if (!user) {
+        window.location.href = "index.html";
+        return;
+    }
+
+    console.log("Logged in as:", user.email);
+
+});
+
+logoutBtn.addEventListener("click", async () => {
+
+    try {
+        await signOut(auth);
+        window.location.href = "index.html";
+    } catch (error) {
+        console.error("Logout failed:", error);
+        alert("Unable to log out. Please try again.");
+    }
+
+});
+</script>
+
   
 </body>
 </html>
