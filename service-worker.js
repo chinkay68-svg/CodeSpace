@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "codespace-v2";
+const CACHE_NAME = "codespace-v3";
 
 const FILES_TO_CACHE = [
     "./",
@@ -9,7 +9,9 @@ const FILES_TO_CACHE = [
     "./javascript.html",
     "./manifest.json",
     "./icon-192.png",
-    "./icon-512.png"
+    "./icon-512.png",
+    "./account.html",
+    "./firebase.js"
 ];
 
 // Install service worker
