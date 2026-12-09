@@ -1,928 +1,222 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#0b0f17">
-  
-<title>CodeSpace | Learn. Code. Create.</title>
-
-<style>
-
-/* =========================
-   GENERAL SETTINGS
-========================= */
-
-:root {
-    --background: #f4f7fb;
-    --surface: #ffffff;
-    --text: #172554;
-    --secondary: #64748b;
-    --primary: #2563eb;
-    --header: #0f172a;
-    --border: #dbeafe;
-}
-
-body.dark {
-    --background: #0b1120;
-    --surface: #172033;
-    --text: #f1f5f9;
-    --secondary: #cbd5e1;
-    --primary: #60a5fa;
-    --header: #020617;
-    --border: #334155;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--background);
-    color: var(--text);
-    transition: 0.3s;
-}
-
-/* =========================
-   HEADER
-========================= */
-
-header {
-    background: var(--header);
-    color: white;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #60a5fa;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: #60a5fa;
-}
-
-.dark-btn {
-    background: #111827;
-    color: white;
-    border: 1px solid #475569;
-    padding: 9px 13px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-/* =========================
-   HERO SECTION
-========================= */
-
-.hero {
-    min-height: 430px;
-    padding: 90px 7%;
-    display: flex;
-    align-items: center;
-    background: linear-gradient(135deg, #0f172a, #1e40af, #2563eb);
-    color: white;
-    overflow: hidden;
-}
-
-.hero-content {
-    max-width: 650px;
-    animation: appear 1s ease;
-}
-
-.hero h1 {
-    font-size: clamp(38px, 7vw, 65px);
-    margin-bottom: 18px;
-}
-
-.hero h1 span {
-    color: #93c5fd;
-}
-
-.hero p {
-    font-size: 17px;
-    line-height: 1.7;
-    margin-bottom: 25px;
-    color: #dbeafe;
-}
-
-.hero-btn {
-    display: inline-block;
-    background: white;
-    color: #1e40af;
-    text-decoration: none;
-    padding: 13px 24px;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.hero-btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px #0005;
-}
-
-/* =========================
-   GENERAL SECTIONS
-========================= */
-
-section {
-    padding: 65px 7%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.section-title h2 {
-    font-size: 30px;
-    margin-bottom: 10px;
-}
-
-.section-title p {
-    color: var(--secondary);
-    line-height: 1.6;
-}
-
-.content-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 25px;
-    border-radius: 14px;
-    line-height: 1.8;
-    box-shadow: 0 5px 15px #0000000a;
-}
-
-.content-box p {
-    color: var(--secondary);
-}
-
-/* =========================
-   LANGUAGE CARDS
-========================= */
-
-.language-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
-}
-
-.language-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 25px;
-    transition: 0.3s;
-}
-
-.language-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 25px #00000015;
-}
-
-.language-card h3 {
-    color: var(--primary);
-    margin-bottom: 12px;
-    font-size: 23px;
-}
-
-.language-card p {
-    color: var(--secondary);
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-.language-card a {
-    display: inline-block;
-    background: var(--primary);
-    color: white;
-    text-decoration: none;
-    padding: 10px 17px;
-    border-radius: 7px;
-    transition: 0.3s;
-}
-
-.language-card a:hover {
-    opacity: 0.8;
-}
-
-/* =========================
-   GETTING STARTED
-========================= */
-
-.steps {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-}
-
-.step {
-    background: var(--surface);
-    padding: 22px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-}
-
-.step h3 {
-    color: var(--primary);
-    margin-bottom: 10px;
-}
-
-.step p {
-    color: var(--secondary);
-    line-height: 1.6;
-}
-
-/* =========================
-   INTERACTIVE SECTION
-========================= */
-
-.try-section {
-    text-align: center;
-}
-
-.try-section button {
-    margin-top: 20px;
-    padding: 13px 25px;
-    border: none;
-    border-radius: 8px;
-    background: var(--primary);
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.try-section button:hover {
-    transform: scale(1.05);
-}
-
-#welcomeMessage {
-    margin-top: 25px;
-    font-size: 22px;
-    font-weight: bold;
-    color: var(--primary);
-    display: none;
-    animation: pop 0.4s ease;
-}
-
-/* =========================
-   SIDE MENU
-========================= */
-
-.menu-button {
-    position: fixed;
-    bottom: 22px;
-    left: 22px;
-    z-index: 1001;
-    background: #2563eb;
-    color: white;
-    border: none;
-    padding: 13px 17px;
-    border-radius: 10px;
-    font-size: 16px;
-    cursor: pointer;
-    box-shadow: 0 5px 15px #0004;
-}
-
-.side-menu {
-    position: fixed;
-    top: 0;
-    left: -280px;
-    width: 260px;
-    height: 100%;
-    background: var(--surface);
-    z-index: 1002;
-    padding: 30px 20px;
-    transition: 0.4s;
-    box-shadow: 5px 0 20px #0003;
-}
-
-.side-menu.active {
-    left: 0;
-}
-
-.side-menu h2 {
-    color: var(--primary);
-    margin-bottom: 25px;
-}
-
-.side-menu a {
-    display: block;
-    text-decoration: none;
-    color: var(--text);
-    padding: 14px;
-    border-radius: 8px;
-    margin-bottom: 8px;
-    transition: 0.3s;
-}
-
-.side-menu a:hover {
-    background: var(--border);
-    padding-left: 22px;
-}
-
-.close-menu {
-    position: absolute;
-    right: 18px;
-    top: 15px;
-    background: none;
-    border: none;
-    color: var(--text);
-    font-size: 25px;
-    cursor: pointer;
-}
-
-.menu-backdrop {
-    position: fixed;
-    inset: 0;
-    background: #0008;
-    z-index: 1000;
-    display: none;
-}
-
-.menu-backdrop.active {
-    display: block;
-}
-
-  .install-btn {
-    background: #2563eb;
-    color: white;
-    border: none;
-    padding: 14px 24px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.install-btn:hover {
-    background: #1d4ed8;
-    transform: translateY(-2px);
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-footer {
-    background: var(--header);
-    color: white;
-    text-align: center;
-    padding: 25px;
-    line-height: 1.8;
-}
-
-footer p {
-    color: #cbd5e1;
-}
-
-  .login-btn {
-    display: inline-block;
-    background: #2563eb;
-    color: white;
-    padding: 14px 24px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: bold;
-    margin-top: 15px;
-    transition: 0.3s;
-}
-
-.login-btn:hover {
-    background: #1d4ed8;
-    transform: translateY(-2px);
-}
-
-/* =========================
-   ANIMATIONS
-========================= */
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes pop {
-    0% {
-        transform: scale(0.5);
-        opacity: 0;
-    }
-    70% {
-        transform: scale(1.1);
-        opacity: 1;
-    }
-    100% {
-        transform: scale(1);
-    }
-}
-
-/* =========================
-   MOBILE RESPONSIVENESS
-========================= */
-
-
-@media (max-width: 600px) {
-
-    * {
-        box-sizing: border-box;
-    }
-
-    html, body {
-        width: 100%;
-        overflow-x: hidden;
-    }
-
-    header {
-        padding: 15px 5%;
-        flex-wrap: wrap;
-    }
-
-    nav {
-        width: 100%;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 10px;
-    }
-
-    nav a {
-        font-size: 12px;
-    }
-
-    .hero {
-        padding: 60px 7%;
-    }
-
-    section {
-        padding: 40px 6%;
-    }
-
-    .section-title h2 {
-        font-size: 25px;
-    }
-
-    img, video {
-        max-width: 100%;
-        height: auto;
-    }
-
-}
-
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSpace - Account</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0b0f17;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .account-box {
+            width: 100%;
+            max-width: 400px;
+            background: #111824;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #263449;
+        }
+
+        h1 {
+            text-align: center;
+            color: #60a5fa;
+        }
+
+        p {
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #0b0f17;
+            color: white;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .switch-btn {
+            background: transparent;
+            color: #60a5fa;
+        }
+
+        #message {
+            font-size: 14px;
+            margin-top: 15px;
+            overflow-wrap: anywhere;
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- =========================
-     HEADER
-========================= -->
+<div class="account-box">
 
-<header>
+    <h1>CodeSpace</h1>
+    <p id="subtitle">Create your learner account</p>
 
-    <div class="logo">CodeSpace</div>
+    <form id="accountForm">
 
-    <nav>
-        <a href="#about">About</a>
-        <a href="#learn">Learn</a>
-        <a href="#started">Get Started</a>
+        <input
+            type="email"
+            id="email"
+            placeholder="Email address"
+            autocomplete="email"
+            required
+        >
 
-        <button class="dark-btn" onclick="toggleDarkMode()">
-            ☾
-        </button>
-    </nav>
+        <input
+            type="password"
+            id="password"
+            placeholder="Password (at least 6 characters)"
+            autocomplete="new-password"
+            minlength="6"
+            required
+        >
 
-</header>
-
-<!-- =========================
-     HERO
-========================= -->
-
-<div class="hero">
-
-  <a href="account.html" class="login-btn">
-    Login / Sign Up
-  </a>
-  
-  <button id="installBtn" class="install-btn" hidden>
-    📲 Install CodeSpace
-  </button>
-  
-    <div class="hero-content">
-      
-        <h1>
-            Welcome to <span>CodeSpace</span>
-        </h1>
-
-        <p>
-            Your journey into programming starts here.
-            Learn different programming languages, understand
-            coding concepts, and develop your skills one step
-            at a time.
-        </p>
-
-        <a href="#learn" class="hero-btn">
-            Explore Languages →
-        </a>
-
-    </div>
-
-</div>
-
-<!-- =========================
-     ABOUT
-========================= -->
-
-<section id="about">
-
-    <div class="section-title">
-        <h2>About CodeSpace</h2>
-        <p>Discover a place where learning and creativity meet.</p>
-    </div>
-
-    <div class="content-box">
-
-        <p>
-            CodeSpace is a learning platform designed to help
-            beginners understand programming. It provides
-            tutorials, explanations, and learning materials
-            for different programming languages.
-        </p>
-
-        <br>
-
-        <p>
-            Whether you are just starting your programming
-            journey or improving your existing knowledge,
-            CodeSpace is here to help you learn, practice,
-            and create.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- =========================
-     PROGRAMMING LANGUAGES
-========================= -->
-
-<section id="learn">
-
-    <div class="section-title">
-        <h2>Explore Programming Languages</h2>
-        <p>Choose a language and start learning.</p>
-    </div>
-
-    <div class="language-container">
-
-        <div class="language-card">
-            <h3>C++</h3>
-
-            <p>
-                Learn the fundamentals of C++, from basic
-                syntax and variables to conditions, loops,
-                functions, and more.
-            </p>
-
-            <a href="cpp.html">Start Learning →</a>
-        </div>
-
-        <div class="language-card">
-            <h3>Python</h3>
-
-            <p>
-                Discover Python and learn how to write
-                simple programs using its beginner-friendly
-                syntax.
-            </p>
-
-            <a href="python.html">Start Learning →</a>
-        </div>
-
-        <div class="language-card">
-            <h3>JavaScript</h3>
-
-            <p>
-                Understand how JavaScript makes websites
-                interactive through variables, functions,
-                events, and more.
-            </p>
-
-            <a href="javascript.html">Start Learning →</a>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- =========================
-     GETTING STARTED
-========================= -->
-
-<section id="started">
-
-    <div class="section-title">
-        <h2>How to Get Started</h2>
-        <p>Follow these simple steps on your programming journey.</p>
-    </div>
-
-    <div class="steps">
-
-        <div class="step">
-            <h3>01. Choose a Language</h3>
-            <p>
-                Select the programming language you want
-                to learn.
-            </p>
-        </div>
-
-        <div class="step">
-            <h3>02. Study the Lessons</h3>
-            <p>
-                Read each lesson carefully and understand
-                the concepts.
-            </p>
-        </div>
-
-        <div class="step">
-            <h3>03. Practice Coding</h3>
-            <p>
-                Apply what you have learned by writing
-                your own programs.
-            </p>
-        </div>
-
-        <div class="step">
-            <h3>04. Take the Quiz</h3>
-            <p>
-                Test your knowledge and see how much
-                you have learned.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- =========================
-     TRY CODESPACE
-========================= -->
-
-<section class="try-section">
-
-    <div class="section-title">
-        <h2>Experience CodeSpace</h2>
-        <p>Ready to begin your journey?</p>
-    </div>
-
-    <div class="content-box">
-
-        <p>
-            Every programmer starts somewhere.
-            Take your first step today!
-        </p>
-
-        <button onclick="showWelcome()">
-            Click Me!
+        <button type="submit" id="submitBtn">
+            Create Account
         </button>
 
-        <div id="welcomeMessage">
-            Welcome to CodeSpace! 🚀
-        </div>
+    </form>
 
-    </div>
-
-</section>
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-    <h2>CodeSpace</h2>
-
-    <p>Learn. Code. Create.</p>
-
-    <p>
-        © 2026 CodeSpace. All rights reserved.
-    </p>
-
-</footer>
-
-<!-- =========================
-     SIDE MENU
-========================= -->
-
-<button class="menu-button" onclick="openMenu()">
-    ☰ Menu
-</button>
-
-<div class="menu-backdrop" id="menuBackdrop"
-     onclick="closeMenu()"></div>
-
-<div class="side-menu" id="sideMenu">
-
-    <button class="close-menu" onclick="closeMenu()">
-        ×
+    <button class="switch-btn" id="switchBtn" type="button">
+        Already have an account? Log in
     </button>
 
-    <h2>CodeSpace</h2>
+    <p id="message" role="status"></p>
 
-    <a href="index.html" onclick="closeMenu()">Home</a>
-
-    <a href="#about" onclick="closeMenu()">About</a>
-
-    <a href="#learn" onclick="closeMenu()">Learning Languages</a>
-
-    <a href="#started" onclick="closeMenu()">Getting Started</a>
-
-    <hr style="margin: 18px 0; border-color: var(--border);">
-
-    <h3 style="margin: 15px 10px; color: var(--secondary);">
-        Study Languages
-    </h3>
-
-    <a href="cpp.html">C++</a>
-
-    <a href="python.html">Python</a>
-
-    <a href="javascript.html">JavaScript</a>
+    <button type="button" onclick="location.href='index.html'">
+        Back to Home
+    </button>
 
 </div>
 
-<!-- =========================
-     JAVASCRIPT
-========================= -->
+<script type="module">
 
-<script>
+import { auth } from "./firebase.js";
 
-// DARK MODE
+import {
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-function toggleDarkMode() {
+const form = document.getElementById("accountForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const submitBtn = document.getElementById("submitBtn");
+const switchBtn = document.getElementById("switchBtn");
+const subtitle = document.getElementById("subtitle");
+const message = document.getElementById("message");
 
-    document.body.classList.toggle("dark");
+let isRegistering = true;
 
-    const button = document.querySelector(".dark-btn");
+switchBtn.addEventListener("click", () => {
 
-    if (document.body.classList.contains("dark")) {
+    isRegistering = !isRegistering;
 
-        button.textContent = "☀";
+    submitBtn.textContent = isRegistering
+        ? "Create Account"
+        : "Log In";
 
-        localStorage.setItem("theme", "dark");
+    subtitle.textContent = isRegistering
+        ? "Create your learner account"
+        : "Welcome back to CodeSpace";
 
-    } else {
+    switchBtn.textContent = isRegistering
+        ? "Already have an account? Log in"
+        : "Don't have an account? Register";
 
-        button.textContent = "☾";
+    passwordInput.autocomplete = isRegistering
+        ? "new-password"
+        : "current-password";
 
-        localStorage.setItem("theme", "light");
-
-    }
-
-          }
-
-  function loadTheme() {
-
-    const savedTheme = localStorage.getItem("theme");
-
-    const button = document.querySelector(".dark-btn");
-
-    if (savedTheme === "dark") {
-
-        document.body.classList.add("dark");
-
-        button.textContent = "☀";
-
-    } else {
-
-        document.body.classList.remove("dark");
-
-        button.textContent = "☾";
-
-    }
-
-}
-
-loadTheme();
-  
-
-// SIDE MENU
-
-function openMenu() {
-    document.getElementById("sideMenu")
-        .classList.add("active");
-
-    document.getElementById("menuBackdrop")
-        .classList.add("active");
-}
-
-function closeMenu() {
-    document.getElementById("sideMenu")
-        .classList.remove("active");
-
-    document.getElementById("menuBackdrop")
-        .classList.remove("active");
-}
-
-// CLOSE MENU USING ESCAPE KEY
-
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closeMenu();
-    }
+    message.textContent = "";
 });
 
-// WELCOME BUTTON
+form.addEventListener("submit", async (event) => {
 
-function showWelcome() {
-    const message = document.getElementById("welcomeMessage");
-
-    if (message.style.display === "block") {
-        message.style.display = "none";
-    } else {
-        message.style.display = "block";
-    }
-}
-
-</script>
-
-<script>
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-            .then(registration => {
-                console.log("CodeSpace app is ready!", registration);
-            })
-            .catch(error => {
-                console.error("Service Worker registration failed:", error);
-            });
-    });
-}
-</script>
-
-  <script>
-let deferredPrompt;
-
-const installBtn = document.getElementById("installBtn");
-
-window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
 
-    deferredPrompt = event;
-    installBtn.hidden = false;
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    submitBtn.disabled = true;
+    message.textContent = "Please wait...";
+
+    try {
+
+        if (isRegistering) {
+
+            await createUserWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            message.textContent = "Account created successfully!";
+
+        } else {
+
+            await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            message.textContent = "Login successful!";
+
+        }
+
+        window.location.href = "home.html";
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    } finally {
+
+        submitBtn.disabled = false;
+
+    }
+
 });
 
-installBtn.addEventListener("click", async () => {
-    if (!deferredPrompt) return;
+</script>
 
-    deferredPrompt.prompt();
-
-    const result = await deferredPrompt.userChoice;
-
-    console.log("Installation:", result.outcome);
-
-    deferredPrompt = null;
-    installBtn.hidden = true;
-});
-
-window.addEventListener("appinstalled", () => {
-    installBtn.hidden = true;
-});
-  </script>
-  
 </body>
 </html>

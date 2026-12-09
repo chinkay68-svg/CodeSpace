@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "codespace-v3";
+const CACHE_NAME = "codespace-v4";
 
 const FILES_TO_CACHE = [
     "./",
@@ -11,6 +11,7 @@ const FILES_TO_CACHE = [
     "./icon-192.png",
     "./icon-512.png",
     "./account.html",
+    "./home.html",
     "./firebase.js"
 ];
 
