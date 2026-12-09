@@ -96,6 +96,22 @@ nav a:hover {
     cursor: pointer;
 }
 
+  .logout-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+}
+
 /* =========================
    HERO SECTION
 ========================= */
@@ -504,8 +520,8 @@ footer p {
     <a href="#learn">Learn</a>
     <a href="#started">Get Started</a>
 
-    <button id="logoutBtn" class="dark-btn">
-        Logout
+    <button id="logoutBtn" class="logout-btn">
+    Logout
     </button>
 
     <button class="dark-btn" onclick="toggleDarkMode()">
