@@ -371,6 +371,23 @@ section {
     display: block;
 }
 
+  .install-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.install-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
 /* =========================
    FOOTER
 ========================= */
@@ -500,8 +517,12 @@ footer p {
 
 <div class="hero">
 
+  <button id="installBtn" class="install-btn" hidden>
+    📲 Install CodeSpace
+  </button>
+  
     <div class="hero-content">
-
+      
         <h1>
             Welcome to <span>CodeSpace</span>
         </h1>
@@ -851,6 +872,36 @@ if ("serviceWorker" in navigator) {
     });
 }
 </script>
+
+  <script>
+let deferredPrompt;
+
+const installBtn = document.getElementById("installBtn");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+
+    deferredPrompt = event;
+    installBtn.hidden = false;
+});
+
+installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+
+    const result = await deferredPrompt.userChoice;
+
+    console.log("Installation:", result.outcome);
+
+    deferredPrompt = null;
+    installBtn.hidden = true;
+});
+
+window.addEventListener("appinstalled", () => {
+    installBtn.hidden = true;
+});
+  </script>
   
 </body>
 </html>
