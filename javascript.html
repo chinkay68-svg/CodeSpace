@@ -1,0 +1,2947 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeSpace — JavaScript</title>
+
+<style>
+.return-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.return-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.return-btn:active {
+    transform: scale(0.95);
+}
+  
+:root {
+    --bg: #0b0f17;
+    --panel: #111824;
+    --panel2: #151f2d;
+    --border: #263244;
+    --text: #e7edf6;
+    --muted: #9aa9bd;
+    --yellow: #f7df1e;
+    --green: #6ee7b7;
+    --purple: #c4b5fd;
+    --red: #ff7777;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+.header {
+    min-height: 62px;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.brand {
+    color: var(--yellow);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.brand span {
+    color: var(--text);
+}
+
+.page-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.language-badge {
+    color: var(--yellow);
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.mobilemenu {
+    display: none;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 8px;
+    background: var(--yellow);
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* MAIN LAYOUT */
+
+.layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr) 230px;
+    min-height: calc(100vh - 62px);
+}
+
+.sidebar,
+.right {
+    background: var(--panel);
+    padding: 20px;
+}
+
+.sidebar {
+    border-right: 1px solid var(--border);
+}
+
+.right {
+    border-left: 1px solid var(--border);
+}
+
+.main {
+    min-width: 0;
+    padding: 30px;
+}
+
+/* SIDEBAR */
+
+.sidebar-heading {
+    margin-bottom: 22px;
+}
+
+.sidebar-heading h3 {
+    color: var(--yellow);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.sidebar-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.lesson-search input {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 20px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+.lesson-search input:focus {
+    border-color: var(--yellow);
+}
+
+.chapter-label {
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.lesson-item {
+    width: 100%;
+    padding: 11px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.lesson-item:hover {
+    background: var(--panel2);
+}
+
+.lesson-item.active {
+    color: var(--yellow);
+    background: #302e16;
+    border-color: #766b1c;
+}
+
+.lesson-item.done {
+    color: var(--green);
+}
+
+.lesson-item .lesson-number {
+    min-width: 22px;
+    opacity: .8;
+}
+
+.progress-card {
+    margin-top: 25px;
+    padding: 14px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.progress-info span {
+    color: var(--muted);
+}
+
+.progress-info strong {
+    color: var(--yellow);
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    background: var(--bg);
+    border-radius: 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--yellow);
+    transition: width .3s ease;
+}
+
+#progressDetails {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.reset-progress {
+    width: 100%;
+    margin-top: 14px;
+    padding: 9px;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.reset-progress:hover {
+    color: var(--red);
+    border-color: var(--red);
+}
+
+.quiz-launch-button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px;
+    color: #111;
+    background: var(--yellow);
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.quiz-launch-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px #f7df1e55;
+}
+
+/* LESSON TOP */
+
+.lesson-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.course-tag {
+    display: inline-block;
+    padding: 6px 10px;
+    margin-bottom: 9px;
+    color: var(--yellow);
+    background: #302e16;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+#lessonNumber {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.difficulty {
+    padding: 7px 10px;
+    color: var(--green);
+    background: #153329;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* MASCOT */
+
+.mascot-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    margin-bottom: 25px;
+    background: linear-gradient(120deg, #29260e, #292713);
+    border: 1px solid #655b1b;
+    border-radius: 14px;
+}
+
+.js-mascot {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #111;
+    background: var(--yellow);
+    border-radius: 17px;
+    font-size: 36px;
+    box-shadow: 0 0 20px #f7df1e44;
+    animation: mascotFloat 2s ease-in-out infinite;
+}
+
+.js-mascot.happy {
+    animation: mascotHappy .55s ease;
+}
+
+.js-mascot.sad {
+    animation: mascotSad .4s ease;
+}
+
+.mascot-message strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--yellow);
+    font-size: 15px;
+}
+
+.mascot-message p {
+    color: #fef9c3;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@keyframes mascotFloat {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-6px) rotate(4deg); }
+}
+
+@keyframes mascotHappy {
+    0%, 100% { transform: scale(1); }
+    35% { transform: scale(1.25) rotate(-10deg); }
+    70% { transform: scale(1.12) rotate(10deg); }
+}
+
+@keyframes mascotSad {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+/* LESSON CONTENT */
+
+.lesson-content {
+    animation: contentAppear .35s ease;
+}
+
+@keyframes contentAppear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.lesson-content h1 {
+    margin-bottom: 15px;
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.lesson-content h2 {
+    margin: 22px 0 12px;
+    color: var(--yellow);
+    font-size: 19px;
+}
+
+.lesson-content h3 {
+    margin-bottom: 10px;
+}
+
+.lesson-content p,
+.lesson-content li {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.lesson-content p {
+    margin-bottom: 13px;
+}
+
+.lesson-content ul,
+.lesson-content ol {
+    padding-left: 23px;
+    margin-bottom: 16px;
+}
+
+.lesson-content li {
+    margin-bottom: 6px;
+}
+
+.lesson-content code {
+    color: var(--yellow);
+}
+
+.code-box {
+    margin: 16px 0;
+    overflow: hidden;
+    background: #080c12;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.code-label {
+    padding: 10px 14px;
+    color: var(--muted);
+    background: #131b27;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+pre {
+    padding: 18px;
+    overflow-x: auto;
+    color: var(--yellow);
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre;
+}
+
+.practice-box {
+    margin-top: 22px;
+    padding: 18px;
+    background: #1a1729;
+    border: 1px solid #39304e;
+    border-radius: 12px;
+}
+
+.practice-box h3 {
+    color: var(--purple);
+}
+
+.practice-box p {
+    margin-bottom: 0;
+}
+
+.welcome-content {
+    padding: 35px 20px;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.welcome-icon {
+    margin-bottom: 15px;
+    font-size: 55px;
+}
+
+.welcome-content h1 {
+    color: var(--yellow);
+}
+
+.welcome-content p {
+    max-width: 500px;
+    margin: 0 auto 20px;
+    color: var(--muted);
+}
+
+.start-button {
+    padding: 12px 20px;
+    color: #111;
+    background: var(--yellow);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* LESSON NAVIGATION */
+
+.lesson-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.nav-button,
+.complete-button {
+    padding: 12px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.nav-button {
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.nav-button:hover:not(:disabled) {
+    background: var(--panel2);
+}
+
+.nav-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.complete-button {
+    color: #111;
+    background: var(--yellow);
+    border: none;
+}
+
+.complete-button.completed {
+    color: var(--green);
+    background: #164a38;
+}
+
+/* RIGHT INFORMATION PANEL */
+
+.info-card {
+    margin-bottom: 15px;
+    padding: 15px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.info-card-icon {
+    margin-bottom: 8px;
+    font-size: 23px;
+}
+
+.info-card h3 {
+    margin-bottom: 9px;
+    color: var(--yellow);
+    font-size: 14px;
+}
+
+.info-card p,
+.course-info-row {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.course-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.course-info-row:last-child {
+    border-bottom: none;
+}
+
+.course-info-row strong {
+    color: var(--text);
+}
+
+/* QUIZ */
+
+.quiz-section {
+    display: none;
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 25px;
+}
+
+.quiz-header {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.quiz-header h1 {
+    margin: 10px 0;
+    font-size: 30px;
+}
+
+.quiz-header p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.quiz-mascot {
+    margin: 25px 0;
+    text-align: center;
+}
+
+#quizMascotEmoji {
+    width: 75px;
+    height: 75px;
+    display: inline-grid;
+    place-items: center;
+    color: #111;
+    background: var(--yellow);
+    border-radius: 20px;
+    font-size: 40px;
+    animation: mascotFloat 2s infinite;
+}
+
+#quizMascotMessage {
+    margin-top: 12px;
+    color: var(--yellow);
+    font-weight: bold;
+}
+
+.quiz-progress-container {
+    margin: 25px 0;
+}
+
+.quiz-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.quiz-progress-track {
+    height: 9px;
+    overflow: hidden;
+    background: #303846;
+    border-radius: 20px;
+}
+
+.quiz-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--yellow);
+    transition: width .3s ease;
+}
+
+.quiz-card,
+.quiz-result {
+    padding: 25px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.quiz-card h2 {
+    margin-bottom: 22px;
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 12px;
+}
+
+.quiz-option {
+    width: 100%;
+    padding: 15px;
+    text-align: left;
+    color: var(--text);
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.quiz-option:hover:not(:disabled) {
+    border-color: var(--yellow);
+    transform: translateY(-2px);
+}
+
+.quiz-option.correct {
+    background: #164b31;
+    border-color: #35d07f;
+}
+
+.quiz-option.wrong {
+    background: #542323;
+    border-color: #ff6464;
+}
+
+.quiz-option:disabled {
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.quiz-feedback {
+    margin-top: 18px;
+    font-weight: bold;
+    line-height: 1.7;
+}
+
+.quiz-feedback.correct {
+    color: var(--green);
+}
+
+.quiz-feedback.wrong {
+    color: var(--red);
+}
+
+.quiz-next-button,
+.quiz-restart-button,
+.quiz-home-button {
+    margin-top: 20px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.quiz-next-button,
+.quiz-restart-button {
+    color: #111;
+    background: var(--yellow);
+}
+
+.quiz-home-button {
+    margin-left: 8px;
+    color: var(--text);
+    background: #303846;
+}
+
+.quiz-next-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.quiz-result {
+    display: none;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.result-icon {
+    margin-bottom: 15px;
+    font-size: 55px;
+}
+
+.result-score {
+    margin: 20px 0;
+    color: var(--yellow);
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.quiz-result p {
+    margin-top: 10px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 22px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* MOBILE MENU */
+
+#menuBackdrop {
+    display: none;
+}
+
+@media(max-width: 1000px) {
+    .layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    .right {
+        display: none;
+    }
+}
+
+@media(max-width: 650px) {
+    .header {
+        padding: 0 14px;
+    }
+
+    .header-right {
+        gap: 8px;
+    }
+
+    .language-badge {
+        display: none;
+    }
+
+    .mobilemenu {
+        display: inline-flex;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    #sidebar {
+        position: fixed;
+        top: 62px;
+        right: 0;
+        z-index: 40;
+        width: min(300px, 85vw);
+        height: calc(100dvh - 62px);
+        overflow-y: auto;
+        border-left: 1px solid var(--border);
+        transform: translateX(100%);
+        transition: transform .3s ease;
+    }
+
+    #sidebar.open {
+        transform: translateX(0);
+    }
+
+    #menuBackdrop {
+        position: fixed;
+        display: block;
+        inset: 62px 0 0;
+        z-index: 35;
+        background: #0009;
+        opacity: 0;
+        visibility: hidden;
+        transition: .3s ease;
+    }
+
+    #menuBackdrop.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .main {
+        padding: 20px 15px;
+    }
+
+    .lesson-content h1 {
+        font-size: 24px;
+    }
+
+    .lesson-content h2 {
+        font-size: 17px;
+    }
+
+    .mascot-container {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .js-mascot {
+        width: 55px;
+        height: 55px;
+        font-size: 30px;
+    }
+
+    .lesson-navigation {
+        justify-content: center;
+    }
+
+    .nav-button,
+    .complete-button {
+        padding: 11px 12px;
+        font-size: 12px;
+    }
+
+    .quiz-section {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    .quiz-card {
+        padding: 18px;
+    }
+
+    .quiz-header h1 {
+        font-size: 25px;
+    }
+
+    .quiz-home-button {
+        margin-left: 0;
+    }
+
+    .page-label {
+        font-size: 11px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+  body.menu-open {
+    overflow: hidden;
+  }
+  
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <button class="return-btn" onclick="goHome()">
+    ← Home
+    </button>
+  
+  <div>
+        <div class="brand">Code<span>Space</span></div>
+        <div class="page-label">Learn. Practice. Create.</div>
+    </div>
+
+    <div class="header-right">
+        <span class="language-badge">JAVASCRIPT</span>
+        <button class="mobilemenu" onclick="toggleMenu()">
+            ☰ Lessons
+        </button>
+    </div>
+</header>
+
+<div id="menuBackdrop" onclick="toggleMenu()"></div>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-heading">
+            <h3>⚡ JavaScript Course</h3>
+            <p>Your journey starts here!</p>
+        </div>
+
+        <div class="lesson-search">
+            <input
+                type="text"
+                id="lessonSearch"
+                placeholder="Search lessons..."
+                oninput="searchLessons()"
+            >
+        </div>
+
+        <div class="chapter-label">COURSE CONTENT</div>
+
+        <div class="lesson-list" id="lessonList">
+            <!-- Lesson buttons will be generated here -->
+        </div>
+
+        <div class="progress-card">
+            <div class="progress-info">
+                <span>Course Progress</span>
+                <strong id="progressText">0%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div id="progressDetails">0 of 10 lessons completed</div>
+
+            <button class="reset-progress" onclick="resetProgress()">
+                ↻ Reset Progress
+            </button>
+        </div>
+
+        <button class="quiz-launch-button" onclick="startQuiz()">
+            📝 Take the Quiz
+        </button>
+
+    </aside>
+
+    <!-- CENTER LESSON AREA -->
+    <main class="main" id="lesson">
+
+        <div class="lesson-top">
+            <div>
+                <div class="course-tag">JAVASCRIPT LEARNING PATH</div>
+                <div id="lessonNumber">Lesson 1 of 10</div>
+            </div>
+
+            <span class="difficulty" id="lessonDifficulty">
+                Beginner
+            </span>
+        </div>
+
+        <!-- JAVASCRIPT MASCOT -->
+        <div class="mascot-container">
+            <div class="js-mascot" id="lessonMascot">
+                <span id="mascotEmoji">⚡</span>
+            </div>
+
+            <div class="mascot-message">
+                <strong>JavaScript Buddy</strong>
+                <p id="mascotMessage">
+                    Hey! Ready to learn JavaScript? Let's get started!
+                </p>
+            </div>
+        </div>
+
+        <!-- LESSON CONTENT -->
+        <div class="lesson-content" id="lessonContent">
+
+            <div class="welcome-content">
+                <div class="welcome-icon">⚡</div>
+
+                <h1>Welcome to JavaScript!</h1>
+
+                <p>
+                    Learn the fundamentals of JavaScript step by step.
+                    Select your first lesson from the menu to begin.
+                </p>
+
+                <button class="start-button" onclick="startCourse()">
+                    Start Learning →
+                </button>
+            </div>
+
+        </div>
+
+        <!-- LESSON NAVIGATION -->
+        <div class="lesson-navigation">
+
+            <button
+                class="nav-button"
+                id="prevBtn"
+                onclick="previousLesson()"
+                disabled
+            >
+                ← Previous
+            </button>
+
+            <button
+                class="complete-button"
+                id="completeBtn"
+                onclick="completeLesson()"
+            >
+                ✓ Complete Lesson
+            </button>
+
+            <button
+                class="nav-button"
+                id="nextBtn"
+                onclick="nextLesson()"
+            >
+                Next →
+            </button>
+
+        </div>
+
+    </main>
+
+    <!-- RIGHT INFORMATION PANEL -->
+    <aside class="right">
+
+        <div class="info-card">
+            <div class="info-card-icon">💡</div>
+            <h3>Quick Tip</h3>
+            <p id="quickTip">
+                Practice writing code instead of just reading it.
+                Small steps lead to big improvements!
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-icon">🎯</div>
+            <h3>Learning Goal</h3>
+            <p id="learningGoal">
+                Understand JavaScript fundamentals and learn how
+                to use them in real programs.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-icon">📚</div>
+            <h3>Course Information</h3>
+
+            <div class="course-info-row">
+                <span>Total Lessons</span>
+                <strong>10</strong>
+            </div>
+
+            <div class="course-info-row">
+                <span>Quiz Questions</span>
+                <strong>20</strong>
+            </div>
+
+            <div class="course-info-row">
+                <span>Language</span>
+                <strong>JavaScript</strong>
+            </div>
+        </div>
+
+    </aside>
+
+</div>
+
+<!-- QUIZ SECTION -->
+<section class="quiz-section" id="quizArea">
+
+    <div class="quiz-header">
+        <div class="course-tag">CODESPACE CHALLENGE</div>
+
+        <h1>JavaScript Quiz</h1>
+
+        <p>
+            Test what you've learned with 20 questions.
+            Choose the best answer and see how much you know!
+        </p>
+    </div>
+
+    <!-- QUIZ MASCOT -->
+    <div class="quiz-mascot">
+        <div id="quizMascotEmoji">⚡</div>
+
+        <p id="quizMascotMessage">
+            Let's see what you've learned!
+        </p>
+    </div>
+
+    <!-- QUIZ PROGRESS -->
+    <div class="quiz-progress-container">
+
+        <div class="quiz-progress-info">
+            <span id="questionCounter">Question 1 of 20</span>
+            <span id="quizScore">Score: 0</span>
+        </div>
+
+        <div class="quiz-progress-track">
+            <div
+                class="quiz-progress-fill"
+                id="quizProgressFill"
+            ></div>
+        </div>
+
+    </div>
+
+    <!-- QUESTION CARD -->
+    <div class="quiz-card" id="quizCard">
+
+        <h2 id="questionText">
+            Your question will appear here.
+        </h2>
+
+        <div class="quiz-options" id="quizOptions">
+            <!-- Answer buttons will be generated here -->
+        </div>
+
+        <div
+            class="quiz-feedback"
+            id="quizFeedback"
+        ></div>
+
+        <button
+            class="quiz-next-button"
+            id="quizNextBtn"
+            onclick="nextQuestion()"
+            disabled
+        >
+            Next Question →
+        </button>
+
+    </div>
+
+    <!-- QUIZ RESULTS -->
+    <div class="quiz-result" id="quizResult">
+
+        <div class="result-icon" id="resultIcon">🏆</div>
+
+        <h2 id="resultTitle">Quiz Completed!</h2>
+
+        <div class="result-score" id="resultScore">
+            0 / 20
+        </div>
+
+        <p id="resultMessage">
+            Great effort! Keep practicing.
+        </p>
+
+        <button
+            class="quiz-restart-button"
+            onclick="restartQuiz()"
+        >
+            ↻ Try Again
+        </button>
+
+        <button
+            class="quiz-home-button"
+            onclick="returnToLessons()"
+        >
+            Back to Lessons
+        </button>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <strong>CodeSpace</strong> — Learn. Practice. Create.
+    <br>
+    JavaScript Learning Course
+    <br>
+    Keep learning, keep building! ⚡
+</footer>
+
+<script>
+
+/* =====================================
+   CODESPACE JAVASCRIPT COURSE
+   10 LESSONS
+===================================== */
+
+const lessons = [
+
+    {
+        title: "Introduction to JavaScript",
+        difficulty: "Beginner",
+        tip: "JavaScript is commonly used to make websites interactive.",
+        goal: "Understand what JavaScript is and what it can do.",
+        content: `
+            <h1>Introduction to JavaScript</h1>
+
+            <p>
+                Welcome to your JavaScript journey! JavaScript is a
+                programming language used to make websites interactive
+                and dynamic.
+            </p>
+
+            <h2>What is JavaScript?</h2>
+
+            <p>
+                HTML creates the structure of a webpage, CSS controls
+                its appearance, and JavaScript adds behavior and
+                interactivity.
+            </p>
+
+            <h2>What can JavaScript do?</h2>
+
+            <ul>
+                <li>Respond to button clicks.</li>
+                <li>Display messages and information.</li>
+                <li>Validate forms.</li>
+                <li>Create interactive games.</li>
+                <li>Change webpage content.</li>
+            </ul>
+
+            <div class="code-box">
+                <div class="code-label">Your first JavaScript code</div>
+                <pre>console.log("Hello, CodeSpace!");</pre>
+            </div>
+
+            <p>
+                The <code>console.log()</code> command displays
+                information in the browser's developer console.
+            </p>
+
+            <div class="practice-box">
+                <h3>⚡ Remember This</h3>
+                <p>
+                    JavaScript gives instructions to a computer.
+                    Every program is built from instructions.
+                </p>
+            </div>
+        `
+    },
+
+    {
+        title: "JavaScript Syntax",
+        difficulty: "Beginner",
+        tip: "Pay attention to spelling, brackets, and quotation marks.",
+        goal: "Understand the basic rules for writing JavaScript.",
+        content: `
+            <h1>JavaScript Syntax</h1>
+
+            <p>
+                Syntax refers to the rules used to write a programming
+                language. JavaScript follows specific rules that
+                computers need to understand.
+            </p>
+
+            <h2>1. Statements</h2>
+
+            <p>
+                A statement is an instruction that JavaScript
+                executes.
+            </p>
+
+            <div class="code-box">
+                <div class="code-label">Example</div>
+                <pre>let name = "Alex";
+console.log(name);</pre>
+            </div>
+
+            <h2>2. Semicolons</h2>
+
+            <p>
+                Semicolons can mark the end of a statement.
+                JavaScript can often insert them automatically,
+                but using them consistently can make code clearer.
+            </p>
+
+            <h2>3. Comments</h2>
+
+            <p>
+                Comments are notes written for people reading
+                the code. JavaScript does not execute them.
+            </p>
+
+            <div class="code-box">
+                <div class="code-label">Single-line and multi-line comments</div>
+                <pre>// This is a single-line comment
+
+/*
+This is a
+multi-line comment
+*/</pre>
+            </div>
+
+            <h2>4. Case Sensitivity</h2>
+
+            <p>
+                JavaScript is case-sensitive. For example,
+                <code>name</code> and <code>Name</code> are
+                different identifiers.
+            </p>
+
+            <div class="practice-box">
+                <h3>⚡ Remember This</h3>
+                <p>
+                    Correct spelling and punctuation help prevent
+                    syntax errors.
+                </p>
+            </div>
+        `
+    },
+
+    {
+        title: "Variables",
+        difficulty: "Beginner",
+        tip: "Use const when you don't plan to reassign a variable.",
+        goal: "Learn how to store and update information.",
+        content: `
+            <h1>Variables</h1>
+
+            <p>
+                Variables are containers used to store information.
+                You can use them to remember names, numbers,
+                scores, and other values.
+            </p>
+
+            <h2>1. let</h2>
+
+            <p>
+                Use <code>let</code> when a variable's value
+                may change.
+            </p>
+
+            <div class="code-box">
+                <div class="code-label">Example</div>
+                <pre>let age = 18;
+age = 19;
+
+console.log(age);</pre>
+            </div>
+
+            <h2>2. const</h2>
+
+            <p>
+                Use <code>const</code> when you do not want
+                to reassign the variable.
+            </p>
+
+            <div class="code-box">
+                <div class="code-label">Example</div>
+                <pre>const country = "Philippines";
+
+console.log(country);</pre>
+            </div>
+
+            <h2>3. var</h2>
+
+            <p>
+                <code>var</code> is an older way of declaring
+                variables. Modern JavaScript generally uses
+                <code>let</code> and <code>const</code>.
+            </p>
+
+            <h2>Variable Naming Rules</h2>
+
+            <ul>
+                <li>Names can contain letters, numbers, underscores, and dollar signs.</li>
+                <li>Names cannot begin with a number.</li>
+                <li>Names are case-sensitive.</li>
+                <li>Reserved keywords cannot be used as variable names.</li>
+            </ul>
+
+            <div class="practice-box">
+                <h3>⚡ Try to Understand</h3>
+                <p>
+                    What happens when you change a variable declared
+                    with <code>let</code>? Its stored value is updated.
+                </p>
+            </div>
+        `
+    },
+
+    {
+        title: "Data Types",
+        difficulty: "Beginner",
+        tip: "A value's data type determines what kind of information it represents.",
+        goal: "Recognize the common types of JavaScript values.",
+        content: `
+            <h1>Data Types</h1>
+
+            <p>
+                Data types describe the kind of value stored
+                in a variable.
+            </p>
+
+            <h2>1. String</h2>
+
+            <p>
+                A string is text surrounded by quotation marks.
+            </p>
+
+            <pre>let name = "Alex";</pre>
+
+            <h2>2. Number</h2>
+
+            <p>
+                Numbers can be whole numbers or decimal values.
+            </p>
+
+            <pre>let age = 18;
+let price = 25.50;</pre>
+
+            <h2>3. Boolean</h2>
+
+            <p>
+                A Boolean has only two possible values:
+                <code>true</code> or <code>false</code>.
+            </p>
+
+            <pre>let isStudent = true;</pre>
+
+            <h2>4. Undefined</h2>
+
+            <p>
+                A variable that has been declared but has not
+                been assigned a value is undefined.
+            </p>
+
+            <pre>let score;
+console.log(score);</pre>
+
+            <h2>5. Null</h2>
+
+            <p>
+                Null represents an intentional absence of a value.
+            </p>
+
+            <pre>let selectedItem = null;</pre>
+
+            <h2>6. Object</h2>
+
+            <p>
+                Objects store related information using properties
+                and values.
+            </p>
+
+            <pre>let student = {
+    name: "Alex",
+    age: 18
+};</pre>
+
+            <h2>7. Array</h2>
+
+            <p>
+                Arrays store multiple values in an ordered collection.
+            </p>
+
+            <pre>let colors = ["Red", "Blue", "Green"];</pre>
+
+            <div class="practice-box">
+                <h3>⚡ Remember This</h3>
+                <p>
+                    "Hello" is a string, 25 is a number,
+                    and true is a Boolean.
+                </p>
+            </div>
+        `
+    },
+
+    {
+        title: "Operators",
+        difficulty: "Beginner",
+        tip: "Remember that = assigns a value, while === compares values and types.",
+        goal: "Use operators to perform calculations and comparisons.",
+        content: `
+            <h1>JavaScript Operators</h1>
+
+            <p>
+                Operators are symbols that perform operations
+                on values and variables.
+            </p>
+
+            <h2>1. Arithmetic Operators</h2>
+
+            <p>These operators perform mathematical calculations.</p>
+
+            <div class="code-box">
+                <div class="code-label">Arithmetic examples</div>
+                <pre>let a = 10;
+let b = 3;
+
+console.log(a + b); // Addition
+console.log(a - b); // Subtraction
+console.log(a * b); // Multiplication
+console.log(a / b); // Division
+console.log(a % b); // Remainder
+console.log(a ** b); // Exponentiation</pre>
+            </div>
+
+            <h2>2. Assignment Operators</h2>
+
+            <pre>let score = 10;
+
+score += 5; // score = score + 5
+score -= 2; // score = score - 2
+score *= 2; // score = score * 2</pre>
+
+            <h2>3. Comparison Operators</h2>
+
+            <pre>5 == "5";  // true
+5 === "5"; // false
+5 != 3;    // true
+5 > 3;     // true
+5 < 3;     // false
+5 >= 5;    // true
+5 <= 4;    // false</pre>
+
+            <h2>4. Logical Operators</h2>
+
+            <ul>
+                <li><code>&&</code> AND — both conditions must be true.</li>
+                <li><code>||</code> OR — at least one condition must be true.</li>
+                <li><code>!</code> NOT — reverses a Boolean value.</li>
+            </ul>
+
+            <div class="code-box">
+                <div class="code-label">Example</div>
+                <pre>let age = 20;
+
+console.log(age >= 18 && age <= 60);</pre>
+            </div>
+
+            <div class="practice-box">
+                <h3>⚡ Remember This</h3>
+                <p>
+                    Use <code>===</code> when you want to compare
+                    both value and data type.
+                </p>
+            </div>
+        `
+    },
+
+    {
+        title: "Conditional Statements",
+        difficulty: "Beginner",
+        tip: "Conditions help programs make decisions.",
+        goal: "Control program behavior using if, else if, and else.",
+        content: `
+            <h1>Conditional Statements</h1>
+
+            <p>
+                Conditional statements allow JavaScript to make
+                decisions based on whether conditions are true
+                or false.
+            </p>
+
+            <h2>1. if Statement</h2>
+
+            <p>
+                The <code>if</code> statement executes code
+                when its condition is true.
+            </p>
+
+            <pre>let age = 18;
+
+if (age >= 18) {
+    console.log("You are an adult.");
+}</pre>
+
+            <h2>2. else Statement</h2>
+
+            <p>
+                The <code>else</code> statement executes when
+                the if condition is false.
+            </p>
+
+            <pre>let age = 15;
+
+if (age >= 18) {
+    console.log("Adult");
+} else {
+    console.log("Minor");
+}</pre>
+
+            <h2>3. else if Statement</h2>
+
+            <p>
+                Use <code>else if</code> when you need to
+                check additional conditions.
+            </p>
+
+            <pre>let score = 85;
+
+if (score >= 90) {
+    console.log("Excellent");
+} else if (score >= 75) {
+    console.log("Passed");
+} else {
+    console.log("Failed");
+}</pre>
+
+            <h2>4. switch Statement</h2>
+
+            <p>
+                A switch statement compares one expression
+                against several possible cases.
+            </p>
+
+            <pre>let day = 2;
+
+switch (day) {
+    case 1:
+        console.log("Monday");
+        break;
+    case 2:
+        console.log("Tuesday");
+        break;
+    default:
+        console.log("Unknown day");
+}</pre>
+
+            <div class="practice-box">
+                <h3>⚡ Remember This</h3>
+                <p>
+                    Conditional statements allow a program to
+                    choose what happens next.
+                </p>
+            </div>
+        `
+    },
+
+    {
+        title: "Loops",
+        difficulty: "Intermediate",
+        tip: "Always make sure your loop has a condition that can eventually stop it.",
+        goal: "Repeat instructions using different loop structures.",
+        content: `
+            <h1>Loops</h1>
+
+            <p>
+                Loops repeat a block of code while a condition
+                is satisfied or until a sequence is finished.
+            </p>
+
+            <h2>1. for Loop</h2>
+
+            <p>
+                A for loop is useful when you know how many
+                times you want to repeat something.
+            </p>
+
+            <pre>for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}</pre>
+
+            <h2>2. while Loop</h2>
+
+            <p>
+                A while loop repeats as long as its condition
+                remains true.
+            </p>
+
+            <pre>let i = 1;
+
+while (i <= 5) {
+    console.log(i);
+    i++;
+}</pre>
+
+            <h2>3. do...while Loop</h2>
+
+            <p>
+                A do...while loop runs its code at least once
+                before checking the condition.
+            </p>
+
+            <pre>let i = 1;
+
+do {
+    console.log(i);
+    i++;
+} while (i <= 5);</pre>
+
+            <h2>4. break</h2>
+
+            <p>
+                The <code>break</code> statement stops a loop.
+            </p>
+
+            <pre>for (let i = 1; i <= 10; i++) {
+    if (i === 5) {
+        break;
+    }
+
+    console.log(i);
+}</pre>
+
+            <h2>5. continue</h2>
+
+            <p>
+                The <code>continue</code> statement skips
+                the current loop iteration.
+            </p>
+
+            <pre>for (let i = 1; i <= 5; i++) {
+    if (i === 3) {
+        continue;
+    }
+
+    console.log(i);
+}</pre>
+
+            <div class="practice-box">
+                <h3>⚡ Remember This</h3>
+                <p>
+                    Loops reduce repeated code and make programs
+                    more efficient.
+                </p>
+            </div>
+        `
+    },
+
+    {
+        title: "Functions",
+        difficulty: "Intermediate",
+        tip: "A function only runs when it is called, unless it is used in another automatic process.",
+        goal: "Create reusable blocks of code.",
+        content: `
+            <h1>Functions</h1>
+
+            <p>
+                A function is a reusable block of code designed
+                to perform a particular task.
+            </p>
+
+            <h2>1. Declaring a Function</h2>
+
+            <pre>function greet() {
+    console.log("Hello!");
+}</pre>
+
+            <h2>2. Calling a Function</h2>
+
+            <p>
+                Calling a function tells JavaScript to execute it.
+            </p>
+
+            <pre>greet();</pre>
+
+            <h2>3. Parameters</h2>
+
+            <p>
+                Parameters are variables listed in a function
+                definition.
+            </p>
+
+            <pre>function greet(name) {
+    console.log("Hello, " + name);
+}
+
+greet("Alex");</pre>
+
+            <h2>4. Return</h2>
+
+            <p>
+                The return statement sends a value back from
+                a function.
+            </p>
+
+            <pre>function add(a, b) {
+    return a + b;
+}
+
+let result = add(5, 3);
+
+console.log(result);</pre>
+
+            <h2>5. Arrow Functions</h2>
+
+            <p>
+                Arrow functions provide a shorter way to write
+                function expressions.
+            </p>
+
+            <pre>const multiply = (a, b) => {
+    return a * b;
+};
+
+console.log(multiply(4, 5));</pre>
+
+            <div class="practice-box">
+                <h3>⚡ Remember This</h3>
+                <p>
+                    Functions help organize code and prevent
+                    unnecessary repetition.
+                </p>
+            </div>
+        `
+    },
+
+    {
+        title: "Arrays and Objects",
+        difficulty: "Intermediate",
+        tip: "Array positions begin at zero, not one.",
+        goal: "Store and organize multiple pieces of information.",
+        content: `
+            <h1>Arrays and Objects</h1>
+
+            <p>
+                Arrays and objects are used to organize and
+                store information.
+            </p>
+
+            <h2>1. Arrays</h2>
+
+            <p>
+                An array stores multiple values in an ordered list.
+            </p>
+
+            <pre>let fruits = ["Apple", "Banana", "Orange"];
+
+console.log(fruits[0]);</pre>
+
+            <p>
+                The first element is at index 0, the second
+                at index 1, and so on.
+            </p>
+
+            <h2>2. Changing Array Values</h2>
+
+            <pre>let colors = ["Red", "Blue"];
+
+colors[1] = "Green";
+
+console.log(colors);</pre>
+
+            <h2>3. Array Methods</h2>
+
+            <pre>let numbers = [1, 2, 3];
+
+numbers.push(4); // Add to the end
+numbers.pop();   // Remove the last item</pre>
+
+            <h2>4. Objects</h2>
+
+            <p>
+                Objects store information using properties
+                and their corresponding values.
+            </p>
+
+            <pre>let student = {
+    name: "Alex",
+    age: 18,
+    course: "Programming"
+};
+
+console.log(student.name);</pre>
+
+            <h2>5. Updating Object Properties</h2>
+
+            <pre>student.age = 19;
+
+console.log(student.age);</pre>
+
+            <div class="practice-box">
+                <h3>⚡ Remember This</h3>
+                <p>
+                    Arrays organize lists of values, while
+                    objects organize related properties.
+                </p>
+            </div>
+        `
+    },
+
+    {
+        title: "DOM and Events",
+        difficulty: "Intermediate",
+        tip: "The DOM lets JavaScript interact with webpage elements.",
+        goal: "Learn how to select elements and respond to user actions.",
+        content: `
+            <h1>DOM and Events</h1>
+
+            <p>
+                DOM stands for Document Object Model. It represents
+                a webpage as a structure that JavaScript can access
+                and modify.
+            </p>
+
+            <h2>1. Selecting an Element</h2>
+
+            <p>
+                Use <code>getElementById()</code> to select an
+                element using its ID.
+            </p>
+
+            <pre>let heading = document.getElementById("title");</pre>
+
+            <h2>2. Changing Text</h2>
+
+            <pre>heading.textContent = "Welcome!";</pre>
+
+            <h2>3. Changing Styles</h2>
+
+            <pre>heading.style.color = "yellow";</pre>
+
+            <h2>4. Events</h2>
+
+            <p>
+                Events are actions that happen in a webpage,
+                such as clicking a button or typing.
+            </p>
+
+            <h2>5. addEventListener()</h2>
+
+            <p>
+                This method allows JavaScript to respond when
+                a particular event happens.
+            </p>
+
+            <div class="code-box">
+                <div class="code-label">HTML</div>
+                <pre>&lt;button id="myButton"&gt;
+    Click Me
+&lt;/button&gt;
+
+&lt;p id="message"&gt;&lt;/p&gt;</pre>
+            </div>
+
+            <div class="code-box">
+                <div class="code-label">JavaScript</div>
+                <pre>let button = document.getElementById("myButton");
+let message = document.getElementById("message");
+
+button.addEventListener("click", function() {
+    message.textContent = "Button clicked!";
+});</pre>
+            </div>
+
+            <div class="practice-box">
+                <h3>⚡ Congratulations!</h3>
+                <p>
+                    You've reached the final lesson!
+                    You now know the basic building blocks
+                    of JavaScript.
+                </p>
+            </div>
+        `
+    }
+
+];
+
+
+/* =====================================
+   COURSE VARIABLES
+===================================== */
+
+
+let currentLesson = 0;
+let completedLessons = [];
+
+
+/* =====================================
+   LOAD A LESSON
+===================================== */
+
+function loadLesson(index) {
+
+    if (index < 0 || index >= lessons.length) {
+        return;
+    }
+
+    currentLesson = index;
+
+    const lesson = lessons[currentLesson];
+
+    document.getElementById("lessonNumber").textContent =
+        "Lesson " + (currentLesson + 1) + " of " + lessons.length;
+
+    document.getElementById("lessonDifficulty").textContent =
+        lesson.difficulty;
+
+    document.getElementById("lessonContent").innerHTML =
+        lesson.content;
+
+    document.getElementById("quickTip").textContent =
+        lesson.tip;
+
+    document.getElementById("learningGoal").textContent =
+        lesson.goal;
+
+    document.getElementById("prevBtn").disabled =
+        currentLesson === 0;
+
+    document.getElementById("nextBtn").disabled =
+        currentLesson === lessons.length - 1;
+
+    const completeButton =
+        document.getElementById("completeBtn");
+
+    if (completedLessons.includes(currentLesson)) {
+
+        completeButton.textContent = "✓ Completed";
+
+        completeButton.classList.add("completed");
+
+    } else {
+
+        completeButton.textContent = "✓ Complete Lesson";
+
+        completeButton.classList.remove("completed");
+
+    }
+
+    document.getElementById("mascotEmoji").textContent = "⚡";
+
+    document.getElementById("mascotMessage").textContent =
+        "Let's learn about " + lesson.title + "!";
+
+    document.getElementById("lessonMascot").className =
+        "js-mascot";
+
+    updateLessonList();
+
+    updateProgress();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+  /* =====================================
+   START COURSE
+===================================== */
+
+function startCourse() {
+
+    document.getElementById("lesson").style.display = "block";
+
+    document.querySelector(".layout").style.display = "grid";
+
+    document.getElementById("quizArea").style.display = "none";
+
+    loadLesson(currentLesson);
+
+}
+
+
+/* =====================================
+   NEXT LESSON
+===================================== */
+
+function nextLesson() {
+
+    if (currentLesson < lessons.length - 1) {
+
+        loadLesson(currentLesson + 1);
+
+    }
+
+}
+
+
+/* =====================================
+   PREVIOUS LESSON
+===================================== */
+
+function previousLesson() {
+
+    if (currentLesson > 0) {
+
+        loadLesson(currentLesson - 1);
+
+    }
+
+}
+
+
+/* =====================================
+   COMPLETE LESSON
+===================================== */
+
+function completeLesson() {
+
+    if (!completedLessons.includes(currentLesson)) {
+
+        completedLessons.push(currentLesson);
+
+    }
+
+    updateProgress();
+
+    updateLessonList();
+
+    const completeButton =
+        document.getElementById("completeBtn");
+
+    completeButton.textContent = "✓ Completed";
+
+    completeButton.classList.add("completed");
+
+    document.getElementById("mascotMessage").textContent =
+        "Awesome! You completed this lesson! 🎉";
+
+    document.getElementById("lessonMascot").classList.add("happy");
+
+}
+
+
+/* =====================================
+   UPDATE COURSE PROGRESS
+===================================== */
+
+function updateProgress() {
+
+    const totalLessons = lessons.length;
+
+    const completedCount = completedLessons.length;
+
+    const percentage =
+        (completedCount / totalLessons) * 100;
+
+    document.getElementById("progressText").textContent =
+        completedCount + " / " + totalLessons + " completed";
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+}
+
+  /* =====================================
+   UPDATE LESSON LIST
+===================================== */
+
+function updateLessonList() {
+
+    const lessonList =
+        document.getElementById("lessonList");
+
+    lessonList.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+
+        const item = document.createElement("button");
+
+        item.className = "lesson-item";
+
+        if (index === currentLesson) {
+            item.classList.add("active");
+        }
+
+        if (completedLessons.includes(index)) {
+            item.classList.add("completed");
+        }
+
+        item.innerHTML = `
+            <span class="lesson-item-number">
+                ${index + 1}
+            </span>
+
+            <span class="lesson-item-title">
+                ${lesson.title}
+            </span>
+
+            <span class="lesson-item-status">
+                ${completedLessons.includes(index) ? "✓" : ""}
+            </span>
+        `;
+
+        item.onclick = function() {
+            loadLesson(index);
+            closeMenu();
+        };
+
+        lessonList.appendChild(item);
+
+    });
+
+}
+
+
+/* =====================================
+   SEARCH LESSONS
+===================================== */
+
+function searchLessons() {
+
+    const searchInput =
+        document.getElementById("lessonSearch");
+
+    const searchText =
+        searchInput.value.toLowerCase();
+
+    const lessonItems =
+        document.querySelectorAll(".lesson-item");
+
+    lessonItems.forEach((item) => {
+
+        const title =
+            item.textContent.toLowerCase();
+
+        item.style.display =
+            title.includes(searchText) ? "flex" : "none";
+
+    });
+
+}
+
+
+/* =====================================
+   RESET COURSE PROGRESS
+===================================== */
+
+function resetProgress() {
+
+    const confirmReset = confirm(
+        "Are you sure you want to reset your JavaScript progress?"
+    );
+
+    if (!confirmReset) {
+        return;
+    }
+
+    completedLessons = [];
+
+    currentLesson = 0;
+
+    updateLessonList();
+
+    updateProgress();
+
+    loadLesson(0);
+
+}
+
+
+/* =====================================
+   MENU CONTROLS
+===================================== */
+
+function toggleMenu() {
+
+    document.getElementById("sidebar").classList.toggle("open");
+
+    document.getElementById("menuBackdrop").classList.toggle("show");
+
+    document.body.classList.toggle("menu-open");
+
+}
+
+
+function closeMenu() {
+
+    document.getElementById("sidebar").classList.remove("open");
+
+    document.getElementById("menuBackdrop").classList.remove("show");
+
+    document.body.classList.remove("menu-open");
+
+      }
+
+
+/* =====================================
+   INITIALIZE JAVASCRIPT COURSE
+===================================== */
+
+updateLessonList();
+
+updateProgress();
+
+loadLesson(0);
+
+</script>
+
+  
+<script>
+
+/* =====================================
+   JAVASCRIPT QUIZ - 20 QUESTIONS
+===================================== */
+
+const quizQuestions = [
+
+    {
+        question: "What is JavaScript mainly used for?",
+        options: [
+            "Creating database servers only",
+            "Making websites interactive",
+            "Designing computer hardware",
+            "Replacing HTML completely"
+        ],
+        answer: 1,
+        explanation: "JavaScript makes websites interactive and dynamic."
+    },
+
+    {
+        question: "Which command displays information in the console?",
+        options: [
+            "print()",
+            "display()",
+            "console.log()",
+            "show()"
+        ],
+        answer: 2,
+        explanation: "console.log() displays information in the browser console."
+    },
+
+    {
+        question: "Which keyword declares a variable that can be reassigned?",
+        options: [
+            "let",
+            "const",
+            "fixed",
+            "define"
+        ],
+        answer: 0,
+        explanation: "The let keyword declares a variable whose value can be reassigned."
+    },
+
+    {
+        question: "Which keyword prevents reassignment of a variable?",
+        options: [
+            "var",
+            "let",
+            "const",
+            "change"
+        ],
+        answer: 2,
+        explanation: "A const variable cannot be reassigned after initialization."
+    },
+
+    {
+        question: "Which of these is a string?",
+        options: [
+            "100",
+            "true",
+            '"Hello World"',
+            "null"
+        ],
+        answer: 2,
+        explanation: "A string represents text enclosed in quotation marks."
+    },
+
+    {
+        question: "Which data type has only true or false values?",
+        options: [
+            "String",
+            "Boolean",
+            "Number",
+            "Object"
+        ],
+        answer: 1,
+        explanation: "Boolean values are either true or false."
+    },
+
+    {
+        question: "What does the % operator return?",
+        options: [
+            "The sum",
+            "The product",
+            "The remainder",
+            "The exponent"
+        ],
+        answer: 2,
+        explanation: "The modulus operator (%) returns the remainder after division."
+    },
+
+    {
+        question: "What is the result of 10 + 5?",
+        options: [
+            "15",
+            "50",
+            "5",
+            "105"
+        ],
+        answer: 0,
+        explanation: "The + operator performs addition when used with numbers."
+    },
+
+    {
+        question: "Which operator compares both value and data type?",
+        options: [
+            "=",
+            "==",
+            "===",
+            "!="
+        ],
+        answer: 2,
+        explanation: "The strict equality operator (===) checks both value and type."
+    },
+
+    {
+        question: "Which statement executes code when a condition is true?",
+        options: [
+            "repeat",
+            "if",
+            "return",
+            "break"
+        ],
+        answer: 1,
+        explanation: "An if statement executes its block when its condition is true."
+    },
+
+    {
+        question: "Which statement runs when the if condition is false?",
+        options: [
+            "else",
+            "continue",
+            "switch",
+            "const"
+        ],
+        answer: 0,
+        explanation: "The else block executes when the preceding if condition is false."
+    },
+
+    {
+        question: "Which loop is commonly used when the number of repetitions is known?",
+        options: [
+            "if loop",
+            "for loop",
+            "switch loop",
+            "return loop"
+        ],
+        answer: 1,
+        explanation: "A for loop is useful when the number of iterations is known."
+    },
+
+    {
+        question: "Which loop executes its code at least once?",
+        options: [
+            "for",
+            "while",
+            "do...while",
+            "if"
+        ],
+        answer: 2,
+        explanation: "A do...while loop checks its condition after executing the code."
+    },
+
+    {
+        question: "Which keyword immediately stops a loop?",
+        options: [
+            "skip",
+            "break",
+            "continue",
+            "stop"
+        ],
+        answer: 1,
+        explanation: "The break statement terminates the loop."
+    },
+
+    {
+        question: "Which keyword is used to declare a function?",
+        options: [
+            "function",
+            "method",
+            "create",
+            "def"
+        ],
+        answer: 0,
+        explanation: "The function keyword declares a JavaScript function."
+    },
+
+    {
+        question: "What does return do inside a function?",
+        options: [
+            "Repeats the function",
+            "Deletes the function",
+            "Sends a value back",
+            "Creates a variable"
+        ],
+        answer: 2,
+        explanation: "The return statement sends a value back from a function."
+    },
+
+    {
+        question: "What is the index of the first array element?",
+        options: [
+            "1",
+            "0",
+            "-1",
+            "10"
+        ],
+        answer: 1,
+        explanation: "JavaScript arrays use zero-based indexing."
+    },
+
+    {
+        question: "Which array method adds an element to the end?",
+        options: [
+            "pop()",
+            "remove()",
+            "push()",
+            "delete()"
+        ],
+        answer: 2,
+        explanation: "The push() method adds one or more elements to the end of an array."
+    },
+
+    {
+        question: "What does DOM stand for?",
+        options: [
+            "Data Object Management",
+            "Document Object Model",
+            "Digital Operation Method",
+            "Document Order Management"
+        ],
+        answer: 1,
+        explanation: "DOM stands for Document Object Model."
+    },
+
+    {
+        question: "Which method listens for events on an element?",
+        options: [
+            "listen()",
+            "event()",
+            "addEventListener()",
+            "clickEvent()"
+        ],
+        answer: 2,
+        explanation: "addEventListener() allows an element to respond to events."
+    }
+
+];
+
+
+/* =====================================
+   QUIZ VARIABLES
+===================================== */
+
+let currentQuestion = 0;
+let quizScore = 0;
+let answerSelected = false;
+
+
+/* =====================================
+   START QUIZ
+===================================== */
+
+function startQuiz() {
+
+    document.getElementById("lesson").style.display = "none";
+
+    document.querySelector(".layout").style.display = "none";
+
+    document.getElementById("quizArea").style.display = "block";
+
+    document.getElementById("quizCard").style.display = "block";
+
+    document.getElementById("quizResult").style.display = "none";
+
+    currentQuestion = 0;
+    quizScore = 0;
+    answerSelected = false;
+
+    document.getElementById("quizScore").textContent = "Score: 0";
+
+    loadQuestion();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================
+   LOAD QUESTION
+===================================== */
+
+function loadQuestion() {
+
+    answerSelected = false;
+
+    const question = quizQuestions[currentQuestion];
+
+    document.getElementById("questionCounter").textContent =
+        "Question " + (currentQuestion + 1) +
+        " of " + quizQuestions.length;
+
+    document.getElementById("quizScore").textContent =
+        "Score: " + quizScore;
+
+    document.getElementById("questionText").textContent =
+        question.question;
+
+    document.getElementById("quizFeedback").textContent = "";
+
+    document.getElementById("quizFeedback").className =
+        "quiz-feedback";
+
+    document.getElementById("quizNextBtn").disabled = true;
+
+    document.getElementById("quizNextBtn").textContent =
+        currentQuestion === quizQuestions.length - 1
+            ? "See Results →"
+            : "Next Question →";
+
+    document.getElementById("quizProgressFill").style.width =
+        (currentQuestion / quizQuestions.length * 100) + "%";
+
+    document.getElementById("quizMascotEmoji").textContent = "⚡";
+
+    document.getElementById("quizMascotMessage").textContent =
+        "Choose your answer carefully!";
+
+    const optionsContainer = document.getElementById("quizOptions");
+
+    optionsContainer.innerHTML = "";
+
+    question.options.forEach(function(option, index) {
+
+        const button = document.createElement("button");
+
+        button.className = "quiz-option";
+
+        button.textContent =
+            String.fromCharCode(65 + index) + ". " + option;
+
+        button.onclick = function() {
+            checkAnswer(index);
+        };
+
+        optionsContainer.appendChild(button);
+
+    });
+
+}
+
+
+/* =====================================
+   CHECK ANSWER
+===================================== */
+
+function checkAnswer(selectedIndex) {
+
+    if (answerSelected) {
+        return;
+    }
+
+    answerSelected = true;
+
+    const question = quizQuestions[currentQuestion];
+
+    const options = document.querySelectorAll(".quiz-option");
+
+    const feedback = document.getElementById("quizFeedback");
+
+    const mascot = document.getElementById("quizMascotEmoji");
+
+    const mascotMessage = document.getElementById("quizMascotMessage");
+
+    const correct = selectedIndex === question.answer;
+
+    if (correct) {
+
+        quizScore++;
+
+        options[selectedIndex].classList.add("correct");
+
+        feedback.textContent =
+            "✓ Correct! " + question.explanation;
+
+        feedback.className = "quiz-feedback correct";
+
+        mascot.textContent = "😄";
+
+        mascotMessage.textContent =
+            "Amazing! You got it right!";
+
+    } else {
+
+        options[selectedIndex].classList.add("wrong");
+
+        options[question.answer].classList.add("correct");
+
+        feedback.textContent =
+            "✗ Not quite! " + question.explanation;
+
+        feedback.className = "quiz-feedback wrong";
+
+        mascot.textContent = "😟";
+
+        mascotMessage.textContent =
+            "Don't give up! Keep learning!";
+
+    }
+
+    options.forEach(function(button) {
+        button.disabled = true;
+    });
+
+    document.getElementById("quizScore").textContent =
+        "Score: " + quizScore;
+
+    document.getElementById("quizNextBtn").disabled = false;
+
+}
+
+
+/* =====================================
+   NEXT QUESTION
+===================================== */
+
+function nextQuestion() {
+
+    if (!answerSelected) {
+        return;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < quizQuestions.length) {
+
+        loadQuestion();
+
+    } else {
+
+        showQuizResults();
+
+    }
+
+}
+
+
+/* =====================================
+   SHOW QUIZ RESULTS
+===================================== */
+
+function showQuizResults() {
+
+    document.getElementById("quizCard").style.display = "none";
+
+    document.getElementById("quizResult").style.display = "block";
+
+    document.getElementById("quizProgressFill").style.width = "100%";
+
+    document.getElementById("questionCounter").textContent =
+        "Quiz Completed!";
+
+    document.getElementById("quizScore").textContent =
+        "Final Score: " + quizScore;
+
+    document.getElementById("resultScore").textContent =
+        quizScore + " / " + quizQuestions.length;
+
+    const percentage = (quizScore / quizQuestions.length) * 100;
+
+    const resultIcon = document.getElementById("resultIcon");
+
+    const resultTitle = document.getElementById("resultTitle");
+
+    const resultMessage = document.getElementById("resultMessage");
+
+    if (percentage >= 90) {
+
+        resultIcon.textContent = "🏆";
+
+        resultTitle.textContent = "Outstanding!";
+
+        resultMessage.textContent =
+            "Incredible work! You have an excellent understanding of JavaScript.";
+
+    } else if (percentage >= 75) {
+
+        resultIcon.textContent = "🎉";
+
+        resultTitle.textContent = "Great Job!";
+
+        resultMessage.textContent =
+            "You did really well! Keep practicing to master JavaScript.";
+
+    } else if (percentage >= 50) {
+
+        resultIcon.textContent = "👏";
+
+        resultTitle.textContent = "Good Effort!";
+
+        resultMessage.textContent =
+            "You're making progress! Review the lessons and try again.";
+
+    } else {
+
+        resultIcon.textContent = "📚";
+
+        resultTitle.textContent = "Keep Learning!";
+
+        resultMessage.textContent =
+            "Every attempt helps you improve. Review the lessons and give it another try.";
+
+    }
+
+    document.getElementById("quizMascotEmoji").textContent =
+        percentage >= 50 ? "😄" : "😟";
+
+    document.getElementById("quizMascotMessage").textContent =
+        percentage >= 50
+            ? "I'm proud of your effort!"
+            : "Let's practice together again!";
+
+}
+
+
+/* =====================================
+   RESTART QUIZ
+===================================== */
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+
+    quizScore = 0;
+
+    answerSelected = false;
+
+    document.getElementById("quizCard").style.display = "block";
+
+    document.getElementById("quizResult").style.display = "none";
+
+    document.getElementById("quizProgressFill").style.width = "0%";
+
+    loadQuestion();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================
+   RETURN TO LESSONS
+===================================== */
+
+function returnToLessons() {
+
+    document.getElementById("quizArea").style.display = "none";
+
+    document.querySelector(".layout").style.display = "grid";
+
+    document.getElementById("lesson").style.display = "block";
+
+    loadLesson(currentLesson);
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+  function goHome() {
+    window.location.href = "index.html";
+  }
+
+</script>
+
+</body>
+</html>

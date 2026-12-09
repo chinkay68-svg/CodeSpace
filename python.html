@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeSpace — Python</title>
+
+<style>
+.return-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.return-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.return-btn:active {
+    transform: scale(0.95);
+}
+  
+:root {
+    --bg: #0b0f17;
+    --panel: #111824;
+    --panel2: #151f2d;
+    --border: #263244;
+    --text: #e7edf6;
+    --muted: #9aa9bd;
+    --blue: #60a5fa;
+    --cyan: #67e8f9;
+    --green: #6ee7b7;
+    --purple: #c4b5fd;
+    --snake: #22c55e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    height: 62px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.brand span {
+    color: var(--text);
+}
+
+.header-right {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.mobilemenu {
+    display: none;
+    background: var(--blue);
+    color: #07111f;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* LAYOUT */
+
+.layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr) 230px;
+    min-height: calc(100vh - 62px);
+}
+
+aside {
+    background: var(--panel);
+    padding: 20px;
+}
+
+#sidebar {
+    border-right: 1px solid var(--border);
+}
+
+.right {
+    border-left: 1px solid var(--border);
+}
+
+.main {
+    padding: 30px;
+    min-width: 0;
+}
+
+/* SIDEBAR */
+
+.sidebar-title {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.search {
+    width: 100%;
+    padding: 11px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+.chapter {
+    font-weight: bold;
+    color: var(--snake);
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lesson-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 11px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.lesson-btn:hover {
+    background: var(--panel2);
+}
+
+.lesson-btn.active {
+    background: #183126;
+    border-color: #286344;
+    color: var(--snake);
+}
+
+.lesson-btn.done {
+    color: var(--green);
+}
+
+.lesson-btn .num {
+    min-width: 22px;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.progress-box {
+    margin-top: 25px;
+    padding: 14px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.progress-label {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 7px;
+    background: var(--bg);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--snake);
+    transition: width 0.3s;
+}
+
+.reset-btn {
+    margin-top: 15px;
+    width: 100%;
+    padding: 9px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.reset-btn:hover {
+    color: var(--text);
+    background: var(--panel);
+}
+
+/* LESSON CONTENT */
+
+.lesson-tag {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    color: var(--cyan);
+    background: #122b37;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.lesson-desc {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.section h2 {
+    font-size: 18px;
+    margin-bottom: 13px;
+    color: var(--snake);
+}
+
+.section p {
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.section p:last-child {
+    margin-bottom: 0;
+}
+
+.section ul {
+    padding-left: 22px;
+    line-height: 1.8;
+}
+
+.section li {
+    margin-bottom: 6px;
+}
+
+.code-box {
+    background: #080c12;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.code-label {
+    padding: 10px 14px;
+    background: #131b27;
+    color: var(--muted);
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+pre {
+    overflow-x: auto;
+    padding: 18px;
+    color: var(--green);
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre;
+}
+
+.practice {
+    background: #1a1729;
+    border: 1px solid #39304e;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.practice h2 {
+    color: var(--purple);
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.practice p {
+    line-height: 1.7;
+}
+
+/* SNAKE MASCOT */
+
+.mascot-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 15px;
+    margin-bottom: 22px;
+    background: linear-gradient(120deg, #10251b, #142a25);
+    border: 1px solid #28583d;
+    border-radius: 14px;
+}
+
+.snake {
+    font-size: 48px;
+    display: inline-block;
+    filter: drop-shadow(0 0 10px rgba(34,197,94,.35));
+    animation: snakeFloat 2s ease-in-out infinite;
+}
+
+.snake.happy {
+    animation: snakeHappy .55s ease;
+}
+
+.snake.angry {
+    animation: snakeAngry .4s ease;
+    filter: drop-shadow(0 0 12px rgba(248,113,113,.55));
+}
+
+.mascot-message {
+    color: #bbf7d0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mascot-message strong {
+    display: block;
+    color: var(--snake);
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+@keyframes snakeFloat {
+    0%,100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-6px) rotate(4deg); }
+}
+
+@keyframes snakeHappy {
+    0%,100% { transform: scale(1) rotate(0); }
+    35% { transform: scale(1.3) rotate(-12deg); }
+    70% { transform: scale(1.15) rotate(12deg); }
+}
+
+@keyframes snakeAngry {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-7px) rotate(-8deg); }
+    75% { transform: translateX(7px) rotate(8deg); }
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background: var(--panel2);
+}
+
+.nav-btn:disabled {
+    background: #1a2230;
+    color: #64748b;
+    border-color: #263244;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.complete-btn {
+    background: var(--snake);
+    color: #052e16;
+    font-weight: bold;
+    border: none;
+}
+
+.complete-btn.completed {
+    background: #164a38;
+    color: var(--green);
+}
+
+.right-card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.right-card h3 {
+    color: var(--snake);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.right-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* LESSON TRANSITIONS */
+
+@keyframes slideFromRight {
+    from { opacity: 0; transform: translateX(60px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideFromLeft {
+    from { opacity: 0; transform: translateX(-60px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.main.slide-right {
+    animation: slideFromRight .35s ease;
+}
+
+.main.slide-left {
+    animation: slideFromLeft .35s ease;
+}
+
+/* QUIZ STAGE */
+
+.quiz-menu-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px 12px;
+    border: 1px solid #286344;
+    border-radius: 10px;
+    color: #dcfce7;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    background: linear-gradient(110deg, #14532d, #166534, #064e3b);
+    background-size: 200% 200%;
+    animation: quizButtonGlow 5s ease infinite;
+    box-shadow: 0 0 18px rgba(34,197,94,.15);
+}
+
+.quiz-menu-btn:hover {
+    border-color: var(--snake);
+    box-shadow: 0 0 20px rgba(34,197,94,.3);
+    transform: translateY(-1px);
+}
+
+@keyframes quizButtonGlow {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.quiz-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 580px;
+    padding: clamp(20px, 5vw, 42px);
+    border: 1px solid #286344;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(34,197,94,.2), transparent 48%),
+        linear-gradient(145deg, #07150e, #10251a 55%, #071522);
+    box-shadow: 0 18px 55px rgba(0,0,0,.35), 0 0 35px rgba(34,197,94,.1);
+}
+
+.quiz-stage::before,
+.quiz-stage::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -45%;
+    width: 34%;
+    height: 95%;
+    filter: blur(28px);
+    opacity: .25;
+    pointer-events: none;
+    transform-origin: top center;
+}
+  
+.quiz-stage::before {
+    left: 8%;
+    background: linear-gradient(180deg, rgba(34,197,94,.75), transparent);
+    animation: beamLeft 7s ease-in-out infinite alternate;
+}
+
+.quiz-stage::after {
+    right: 8%;
+    background: linear-gradient(180deg, rgba(103,232,249,.75), transparent);
+    animation: beamRight 8s ease-in-out infinite alternate;
+}
+
+.stage-light {
+    position: absolute;
+    z-index: -1;
+    top: -55%;
+    left: 40%;
+    width: 24%;
+    height: 105%;
+    background: linear-gradient(180deg, rgba(34,197,94,.45), transparent);
+    filter: blur(24px);
+    opacity: .22;
+    transform-origin: top center;
+    animation: beamCenter 6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes beamLeft {
+    from { transform: rotate(-24deg); }
+    to { transform: rotate(12deg); }
+}
+
+@keyframes beamRight {
+    from { transform: rotate(22deg); }
+    to { transform: rotate(-13deg); }
+}
+
+@keyframes beamCenter {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(18deg); }
+}
+
+.quiz-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+}
+
+.quiz-kicker {
+    color: #86efac;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.quiz-score-pill {
+    padding: 8px 12px;
+    border: 1px solid rgba(134,239,172,.28);
+    border-radius: 999px;
+    color: #dcfce7;
+    background: rgba(15,23,42,.75);
+    font-size: 12px;
+}
+
+.quiz-progress-track {
+    width: 100%;
+    height: 7px;
+    margin: 0 0 28px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(148,163,184,.16);
+}
+
+.quiz-progress-value {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg,#22c55e,#67e8f9,#c4b5fd);
+    box-shadow: 0 0 14px rgba(34,197,94,.55);
+    transition: width .35s ease;
+}
+
+.quiz-question-number {
+    color: #86efac;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.quiz-question {
+    max-width: 760px;
+    margin-bottom: 26px;
+    color: #f8fafc;
+    font-size: clamp(23px,4vw,32px);
+    line-height: 1.35;
+    text-shadow: 0 0 22px rgba(34,197,94,.18);
+    animation: questionPop .4s ease both;
+}
+
+  @keyframes questionPop {
+    from { opacity: 0; transform: translateY(12px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.quiz-mascot {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding: 12px;
+    border: 1px solid rgba(134,239,172,.25);
+    border-radius: 12px;
+    background: rgba(15,23,42,.65);
+}
+
+.quiz-mascot .snake {
+    font-size: 42px;
+}
+
+.quiz-mascot-text {
+    color: #d1fae5;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 62px;
+    padding: 14px;
+    border: 1px solid rgba(148,163,184,.25);
+    border-radius: 12px;
+    color: #e2e8f0;
+    background: rgba(15,23,42,.78);
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: .18s ease;
+    animation: optionPop .35s ease both;
+}
+
+.quiz-option:nth-child(2) { animation-delay: .04s; }
+.quiz-option:nth-child(3) { animation-delay: .08s; }
+.quiz-option:nth-child(4) { animation-delay: .12s; }
+
+@keyframes optionPop {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.quiz-option:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.01);
+    border-color: var(--snake);
+    box-shadow: 0 0 18px rgba(34,197,94,.14);
+    background: rgba(30,41,59,.95);
+}
+
+.quiz-option:active:not(:disabled) {
+    transform: scale(.97);
+}
+
+.quiz-option:disabled {
+    cursor: default;
+    opacity: .88;
+}
+
+.option-letter {
+    display: grid;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 8px;
+    color: #bbf7d0;
+    background: rgba(34,197,94,.18);
+    font-weight: bold;
+}
+
+.quiz-option.correct {
+    border-color: #34d399;
+    background: rgba(6,78,59,.48);
+}
+
+.quiz-option.wrong {
+    border-color: #fb7185;
+    background: rgba(127,29,29,.35);
+    animation: wrongPop .35s ease;
+}
+
+@keyframes wrongPop {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.quiz-feedback {
+    min-height: 52px;
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    color: #cbd5e1;
+    background: rgba(15,23,42,.72);
+    border: 1px solid rgba(148,163,184,.18);
+    line-height: 1.6;
+}
+
+.quiz-feedback.good {
+    color: #a7f3d0;
+    border-color: rgba(52,211,153,.45);
+}
+
+.quiz-feedback.bad {
+    color: #fecdd3;
+    border-color: rgba(251,113,133,.4);
+}
+
+.quiz-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.quiz-next,
+.quiz-retry {
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 10px;
+    color: #052e16;
+    background: linear-gradient(100deg,#86efac,#22c55e);
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 7px 22px rgba(34,197,94,.22);
+    transition: .18s ease;
+}
+
+.quiz-next:hover,
+.quiz-retry:hover {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.quiz-result {
+    text-align: center;
+    padding: 38px 10px 22px;
+    animation: resultReveal .7s ease both;
+}
+
+@keyframes resultReveal {
+    from { opacity: 0; transform: translateY(20px) scale(.88); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.quiz-result h1 {
+    margin: 12px 0;
+    font-size: clamp(30px,6vw,46px);
+    color: #f8fafc;
+}
+
+.result-subtitle {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin: 10px auto 24px;
+    max-width: 520px;
+}
+
+.quiz-score-number {
+    margin: 18px auto;
+    color: #86efac;
+    font-size: clamp(54px,12vw,82px);
+    line-height: 1;
+    font-weight: 900;
+}
+
+.quiz-pass { color: #6ee7b7; }
+.quiz-fail { color: #fda4af; }
+
+.confetti {
+    position: absolute;
+    top: -15px;
+    width: 8px;
+    height: 13px;
+    border-radius: 2px;
+    background: hsl(var(--hue),90%,65%);
+    animation: confettiFall var(--fall-time) linear forwards;
+    pointer-events: none;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translate3d(var(--drift),650px,0) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+
+#menuBackdrop {
+    display: none;
+}
+
+@media(max-width:1000px) {
+    .layout {
+        grid-template-columns: 260px minmax(0,1fr);
+    }
+    .right {
+        display: none;
+    }
+}
+
+@media(max-width:650px) {
+    header {
+        padding: 0 14px;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    #sidebar {
+        display: block;
+        position: fixed;
+        top: 62px;
+        right: 0;
+        width: min(300px,85vw);
+        height: calc(100dvh - 62px);
+        overflow-y: auto;
+        z-index: 30;
+        transform: translateX(100%);
+        transition: transform .3s ease;
+        border-left: 1px solid var(--border);
+        border-right: 0;
+    }
+
+    #sidebar.open {
+        transform: translateX(0);
+    }
+
+    #menuBackdrop {
+        display: block;
+        position: fixed;
+        inset: 62px 0 0 0;
+        background: rgba(0,0,0,.6);
+        opacity: 0;
+        visibility: hidden;
+        transition: .3s ease;
+        z-index: 25;
+    }
+
+    #menuBackdrop.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .mobilemenu {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .main {
+        padding: 20px 15px;
+    }
+
+    .header-right {
+        display: none;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .section {
+        padding: 16px;
+    }
+
+    pre {
+        font-size: 13px;
+    }
+
+    .navigation {
+        gap: 8px;
+    }
+
+    .nav-btn {
+        padding: 11px 13px;
+        font-size: 13px;
+    }
+
+    .quiz-stage {
+        min-height: 620px;
+        padding: 20px 15px;
+        border-radius: 15px;
+    }
+
+    .quiz-options {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .quiz-option {
+        min-height: 55px;
+        padding: 11px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+  body.menu-open {
+    overflow: hidden;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+<button class="return-btn" onclick="goHome()">
+    ← Home
+  </button>
+  
+    <div class="brand">Code<span>Space</span></div>
+
+    <div class="header-right">
+        Learn Python step by step 🐍
+    </div>
+
+    <button class="mobilemenu" id="menuBtn">
+        ☰ Lessons
+    </button>
+</header>
+
+  <div id="menuBackdrop"></div>
+
+<div class="layout">
+
+    <aside id="sidebar">
+
+        <div class="sidebar-title">Learning Center</div>
+
+        <input
+            type="text"
+            id="searchInput"
+            class="search"
+            placeholder="Search lessons..."
+        >
+
+        <div class="chapter">Chapter 1: Python Fundamentals</div>
+
+        <div class="lesson-list" id="lessonList"></div>
+
+        <button class="quiz-menu-btn" onclick="showQuiz()">
+            ✦ Enter Quiz Stage 🐍
+        </button>
+
+        <div class="progress-box">
+            <div class="progress-label">
+                <span>Progress</span>
+                <span id="progressText">0/10</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <button class="reset-btn" id="resetBtn">
+            Reset Progress
+        </button>
+
+    </aside>
+
+    <main class="main" id="lesson"></main>
+
+    <aside class="right">
+
+        <div class="sidebar-title">Lesson Information</div>
+
+        <div class="right-card">
+            <h3>Quick Tip 🐍</h3>
+            <p>
+                Practice typing Python code yourself.
+                Understanding each line is more important
+                than simply memorizing it.
+            </p>
+        </div>
+
+        <div class="right-card">
+            <h3>Learning Goal</h3>
+            <p>
+                Understand Python fundamentals and learn
+                how to write simple programs.
+            </p>
+        </div>
+
+        <div class="right-card">
+            <h3>Related Topics</h3>
+            <p>
+                Programming<br>
+                Python<br>
+                Computer Science
+            </p>
+        </div>
+
+    </aside>
+
+</div>
+
+<!-- QUIZ CONTAINER -->
+<main class="main" id="quizArea" style="display:none;"></main>
+
+<script>
+
+/* =========================================
+   PYTHON LESSON DATA
+========================================= */
+
+const lessons = [
+
+{
+    title: "What Is Programming?",
+    tag: "Introduction",
+    desc: "Understand programming and how it allows us to give instructions to computers.",
+    sections: [
+        {
+            heading: "Definition of Programming",
+            text: [
+                "Programming is the process of creating instructions that a computer can follow to perform specific tasks.",
+                "These instructions are written using programming languages. Programmers use them to create applications, games, websites, and other software."
+            ]
+        },
+        {
+            heading: "Why Is Programming Important?",
+            text: [
+                "Programming allows us to solve problems, automate tasks, process information, and develop useful software.",
+                "Computers need instructions to know what tasks they should perform."
+            ]
+        },
+        {
+            heading: "How Programming Works",
+            text: [
+                "A programmer writes instructions using a programming language. The computer then processes those instructions and performs the requested tasks.",
+                "The result depends on the instructions written by the programmer."
+            ]
+        }
+    ],
+    practice: "Think of one everyday activity that can be explained through a series of instructions."
+},
+
+{
+    title: "What Is Python?",
+    tag: "Introduction to Python",
+    desc: "Discover Python, its purpose, and why it is one of the most widely used programming languages.",
+    code: `print("Hello, World!")`,
+    sections: [
+        {
+            heading: "Definition of Python",
+            text: [
+                "Python is a high-level, general-purpose programming language known for its readable syntax and versatility.",
+                "It is commonly used in web development, automation, data analysis, artificial intelligence, and many other fields."
+            ]
+        },
+        {
+            heading: "Where Is Python Used?",
+            text: [
+                "Python is used to develop websites, automate repetitive tasks, analyze information, create applications, and work with artificial intelligence and machine learning."
+            ]
+        },
+        {
+            heading: "Why Learn Python?",
+            text: [
+                "Python has a syntax that is relatively easy for beginners to read and understand.",
+                "Learning Python also introduces important programming concepts such as variables, conditions, loops, functions, and data structures."
+            ]
+        }
+    ],
+    practice: "Identify three areas where Python can be used."
+},
+
+{
+    title: "How a Python Program Runs",
+    tag: "Program Execution",
+    desc: "Learn how Python code is written, processed, and executed.",
+    code: `print("Welcome to CodeSpace!")
+print(10 + 5)`,
+    sections: [
+        {
+            heading: "Step 1: Writing the Code",
+            text: [
+                "The programmer writes instructions using Python syntax.",
+                "Python source files commonly use the .py file extension."
+            ]
+        },
+        {
+            heading: "Step 2: Processing the Code",
+            text: [
+                "Python implementations commonly translate source code into an intermediate bytecode representation.",
+                "The Python runtime then executes that representation."
+            ]
+        },
+        {
+            heading: "Step 3: Execution",
+            text: [
+                "The Python runtime processes the program instructions and performs the tasks described by the code."
+            ]
+        },
+        {
+            heading: "Step 4: Output",
+            text: [
+                "A program may display text, perform calculations, process data, or interact with the user."
+            ]
+        }
+    ],
+    practice: "Explain the general process of writing and running a Python program."
+},
+
+{
+    title: "Python Syntax and Indentation",
+    tag: "Python Syntax",
+    desc: "Understand the basic rules that make Python code readable and valid.",
+    code: `if 10 > 5:
+    print("10 is greater than 5")`,
+    sections: [
+        {
+            heading: "What Is Syntax?",
+            text: [
+                "Syntax refers to the rules that determine how instructions must be written in a programming language.",
+                "Python has its own rules for keywords, expressions, statements, and code blocks."
+            ]
+        },
+        {
+            heading: "What Is Indentation?",
+            text: [
+                "Indentation means adding spaces at the beginning of a line.",
+                "Python uses indentation to identify blocks of code. This is especially important in conditions, loops, and functions."
+            ]
+        },
+        {
+            heading: "Why Is Indentation Important?",
+            text: [
+                "Incorrect indentation can cause an IndentationError or change how a program behaves.",
+                "Four spaces are commonly used for each indentation level."
+            ]
+        }
+    ],
+    practice: "Write an if statement and make sure the instruction inside it is indented."
+},
+
+{
+    title: "Comments",
+    tag: "Python Syntax",
+    desc: "Learn how comments help programmers explain and organize their code.",
+    code: `# This is a single-line comment
+
+print("Hello!")
+
+# The comment above is not executed`,
+    sections: [
+        {
+            heading: "What Are Comments?",
+            text: [
+                "Comments are notes written inside source code to explain, document, or clarify parts of a program.",
+                "They are ignored during normal Python execution."
+            ]
+        },
+        {
+            heading: "Single-Line Comments",
+            text: [
+                "The hash symbol # begins a comment. The comment continues until the end of that line."
+            ]
+        },
+        {
+            heading: "Why Use Comments?",
+            text: [
+                "Comments help programmers understand what a section of code does.",
+                "They are especially useful when working with longer programs or collaborating with other programmers."
+            ]
+        }
+    ],
+    practice: "Write a Python program with one comment and one print statement."
+},
+
+{
+    title: "Variables",
+    tag: "Python Fundamentals",
+    desc: "Learn how variables store information that a program can use.",
+    code: `name = "Alex"
+age = 18
+score = 95.5
+
+print(name)
+print(age)
+print(score)`,
+    sections: [
+        {
+            heading: "What Is a Variable?",
+            text: [
+                "A variable is a named reference used to store or refer to a value in a program.",
+                "Variables allow programmers to work with information without repeatedly writing the same values."
+            ]
+        },
+        {
+            heading: "Creating Variables",
+            text: [
+                "In Python, you create a variable by giving it a name and assigning a value using the equals sign =.",
+                "For example, name = \"Alex\" creates a variable named name that refers to the string value Alex."
+            ]
+        },
+        {
+            heading: "Changing Variable Values",
+            text: [
+                "A variable can be assigned a different value while a program is running.",
+                "For example, age = 19 changes the value referred to by age."
+            ]
+        },
+        {
+            heading: "Naming Rules",
+            text: [
+                "Variable names can contain letters, numbers, and underscores.",
+                "They cannot begin with a number, and Python keywords cannot be used as variable names.",
+                "Python variable names are case-sensitive. For example, age and Age are different names."
+            ]
+        }
+    ],
+    practice: "Create three variables: one for your name, one for an age, and one for a score."
+},
+
+{
+    title: "Python Data Types",
+    tag: "Python Fundamentals",
+    desc: "Discover the different kinds of values that Python can work with.",
+    code: `name = "Alex"       # str
+age = 18            # int
+height = 1.75       # float
+is_student = True   # bool
+
+print(type(name))
+print(type(age))
+print(type(height))
+print(type(is_student))`,
+    sections: [
+        {
+            heading: "What Are Data Types?",
+            text: [
+                "A data type describes the kind of value that a variable refers to.",
+                "Python has several built-in data types used to represent different kinds of information."
+            ]
+        },
+        {
+            heading: "Integer (int)",
+            text: [
+                "The int type represents whole numbers without decimal points.",
+                "Examples: 5, 18, -20, and 100."
+            ]
+        },
+        {
+            heading: "Float (float)",
+            text: [
+                "The float type represents numbers that contain decimal points.",
+                "Examples: 3.14, 5.5, and 10.75."
+            ]
+        },
+        {
+            heading: "String (str)",
+            text: [
+                "The str type represents text.",
+                "Strings are written inside quotation marks, such as \"Hello\" or \"Python\"."
+            ]
+        },
+        {
+            heading: "Boolean (bool)",
+            text: [
+                "The bool type represents one of two truth values: True or False.",
+                "Boolean values are commonly used in conditions and decision-making."
+            ]
+        }
+    ],
+    practice: "Create one variable for each of these types: int, float, str, and bool."
+},
+
+{
+    title: "Input and Output",
+    tag: "Python Fundamentals",
+    desc: "Learn how to display information and receive information from users.",
+    code: `name = input("Enter your name: ")
+
+print("Hello,", name)`,
+    sections: [
+        {
+            heading: "What Is Output?",
+            text: [
+                "Output is information produced by a program.",
+                "Python uses the print() function to display information."
+            ]
+        },
+        {
+            heading: "Using print()",
+            text: [
+                "The print() function displays text, variables, calculations, and other values.",
+                "Example: print(\"Welcome to Python!\") displays the message on the screen."
+            ]
+        },
+        {
+            heading: "What Is Input?",
+            text: [
+                "Input is information provided to a program by a user or another source.",
+                "Python uses the input() function to receive text from the user."
+            ]
+        },
+        {
+            heading: "Using input()",
+            text: [
+                "The input() function displays an optional prompt and waits for the user to enter information.",
+                "By default, input() returns the entered value as a string. You can convert it when you need a number."
+            ]
+        },
+        {
+            heading: "Converting Input",
+            text: [
+                "Use int() to convert suitable input into an integer.",
+                "Use float() to convert suitable input into a floating-point number."
+            ]
+        }
+    ],
+    practice: "Create a program that asks for a name and then displays a greeting."
+},
+
+{
+    title: "Operators",
+    tag: "Python Fundamentals",
+    desc: "Understand how operators perform calculations and compare values.",
+    code: `a = 10
+b = 3
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a % b)`,
+    sections: [
+        {
+            heading: "What Are Operators?",
+            text: [
+                "Operators are symbols or keywords used to perform operations on values and variables."
+            ]
+        },
+        {
+            heading: "Arithmetic Operators",
+            text: [
+                "+ performs addition.",
+                "- performs subtraction.",
+                "* performs multiplication.",
+                "/ performs division.",
+                "// performs floor division.",
+                "% calculates the remainder.",
+                "** performs exponentiation."
+            ]
+        },
+        {
+            heading: "Comparison Operators",
+            text: [
+                "Comparison operators compare two values and produce a Boolean result.",
+                "Examples include ==, !=, >, <, >=, and <=."
+            ]
+        },
+        {
+            heading: "Logical Operators",
+            text: [
+                "and returns True when both conditions are true.",
+                "or returns True when at least one condition is true.",
+                "not reverses a Boolean value."
+            ]
+        }
+    ],
+    practice: "Create two number variables and use at least three arithmetic operators."
+},
+
+{
+    title: "Conditional Statements",
+    tag: "Decision Making",
+    desc: "Learn how Python makes decisions using if, elif, and else.",
+    code: `age = 18
+
+if age >= 18:
+    print("You are an adult.")
+else:
+    print("You are not an adult.")`,
+    sections: [
+        {
+            heading: "What Are Conditional Statements?",
+            text: [
+                "Conditional statements allow a program to make decisions based on whether certain conditions are true or false."
+            ]
+        },
+        {
+            heading: "The if Statement",
+            text: [
+                "The if statement executes a block of code when its condition is True.",
+                "Example: if age >= 18: checks whether age is at least 18."
+            ]
+        },
+        {
+            heading: "The elif Statement",
+            text: [
+                "elif means else if. It checks another condition when the earlier if or elif conditions were false."
+            ]
+        },
+        {
+            heading: "The else Statement",
+            text: [
+                "The else statement executes when none of the preceding conditions were true."
+            ]
+        },
+        {
+            heading: "Remember Indentation",
+            text: [
+                "The instructions inside each conditional block must be indented.",
+                "The colon : after the condition marks the beginning of the block."
+            ]
+        }
+    ],
+    practice: "Write a program that checks whether a number is positive, negative, or zero."
+}
+
+];
+
+  /* =========================================
+   VARIABLES
+========================================= */
+
+let currentLesson = 0;
+let currentView = "lesson";
+  
+let completed = JSON.parse(
+    localStorage.getItem("codespace_python_done") || "[]"
+);
+
+const lessonEl = document.getElementById("lesson");
+const sidebar = document.getElementById("sidebar");
+const backdrop = document.getElementById("menuBackdrop");
+const lessonList = document.getElementById("lessonList");
+
+
+/* =========================================
+   HTML ESCAPING
+========================================= */
+
+function escapeHTML(text) {
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+/* =========================================
+   SNAKE MASCOT
+========================================= */
+
+function mascot(message = "Welcome to Python!", mood = "happy") {
+
+    const face = mood === "angry" ? "🐍" : "🐍";
+
+    return `
+        <div class="mascot-area">
+            <span class="snake ${mood}" id="lessonSnake">${face}</span>
+
+            <div class="mascot-message">
+                <strong>
+                    ${mood === "angry" ? "Keep trying!" : "Python says hello!"}
+                </strong>
+                ${escapeHTML(message)}
+            </div>
+        </div>
+    `;
+}
+
+
+/* =========================================
+   RENDER LESSON
+========================================= */
+
+function render(direction = "right") {
+
+    currentView = "lesson";
+
+    const lesson = lessons[currentLesson];
+
+    lessonEl.classList.remove("slide-left", "slide-right");
+
+    void lessonEl.offsetWidth;
+
+    lessonEl.classList.add(
+        direction === "left" ? "slide-left" : "slide-right"
+    );
+
+    let html = `
+        ${mascot(
+            completed.includes(currentLesson)
+                ? "Great job! You've completed this lesson."
+                : "Let's learn something new together!",
+            "happy"
+        )}
+
+        <span class="lesson-tag">
+            ${escapeHTML(lesson.tag)}
+        </span>
+
+        <h1 class="lesson-title">
+            ${escapeHTML(lesson.title)}
+        </h1>
+
+        <p class="lesson-desc">
+            ${escapeHTML(lesson.desc)}
+        </p>
+    `;
+
+    if (lesson.code) {
+        html += `
+            <div class="code-box">
+                <div class="code-label">Python Example</div>
+                <pre>${escapeHTML(lesson.code)}</pre>
+            </div>
+        `;
+    }
+
+    lesson.sections.forEach(section => {
+
+        html += `
+            <div class="section">
+                <h2>${escapeHTML(section.heading)}</h2>
+        `;
+
+        if (section.text) {
+            section.text.forEach(paragraph => {
+                html += `
+                    <p>${escapeHTML(paragraph)}</p>
+                `;
+            });
+        }
+
+        if (section.list) {
+            html += "<ul>";
+
+            section.list.forEach(item => {
+                html += `<li>${escapeHTML(item)}</li>`;
+            });
+
+            html += "</ul>";
+        }
+
+        html += "</div>";
+    });
+
+    html += `
+        <div class="practice">
+            <h2>Practice / Reflection</h2>
+            <p>${escapeHTML(lesson.practice)}</p>
+        </div>
+
+        <div class="navigation">
+
+            <button
+                class="nav-btn"
+                onclick="prev()"
+                ${currentLesson === 0 ? "disabled" : ""}
+            >
+                ← Previous
+            </button>
+
+            <button
+                class="nav-btn complete-btn
+                ${completed.includes(currentLesson) ? "completed" : ""}"
+                onclick="toggleComplete()"
+            >
+                ${completed.includes(currentLesson)
+                    ? "✓ Completed"
+                    : "Mark Complete"}
+            </button>
+
+            <button
+                class="nav-btn"
+                id="nextBtn"
+                onclick="nextLesson()"
+                ${currentLesson === lessons.length - 1 ? "disabled" : ""}
+            >
+                Next →
+            </button>
+
+        </div>
+    `;
+
+    lessonEl.innerHTML = html;
+
+    renderNav();
+    updateProgress();
+}
+
+
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
+function renderNav(filter = "") {
+
+    lessonList.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+
+        if (!lesson.title.toLowerCase().includes(filter.toLowerCase())) {
+            return;
+        }
+
+        const button = document.createElement("button");
+
+        button.className = "lesson-btn";
+
+        if (index === currentLesson) {
+            button.classList.add("active");
+        }
+
+        if (completed.includes(index)) {
+            button.classList.add("done");
+        }
+
+        button.innerHTML = `
+            <span class="num">
+                ${completed.includes(index) ? "✓" : index + 1}
+            </span>
+
+            <span>${escapeHTML(lesson.title)}</span>
+        `;
+
+        button.onclick = () => {
+
+            const direction =
+                index > currentLesson ? "right" : "left";
+
+            currentLesson = index;
+
+            render(direction);
+            closeMenu();
+
+        };
+
+        lessonList.appendChild(button);
+
+    });
+
+  window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================
+   PREVIOUS & NEXT
+========================================= */
+
+function prev() {
+
+    if (currentLesson > 0)
+      {
+    currentLesson--;
+    render("left");
+
+        window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+});
+        
+}
+
+}
+
+
+/* =========================================
+   NEXT LESSON
+========================================= */
+
+function nextLesson() {
+
+    if (currentLesson < lessons.length - 1) {
+        currentLesson++;
+        render("right");
+
+      window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+});
+      
+    }
+
+}
+
+
+/* =========================================
+   LESSON COMPLETION
+========================================= */
+
+function toggleComplete() {
+
+    if (completed.includes(currentLesson)) {
+
+        completed = completed.filter(
+            index => index !== currentLesson
+        );
+
+    } else {
+
+        completed.push(currentLesson);
+
+    }
+
+    localStorage.setItem(
+        "codespace_python_done",
+        JSON.stringify(completed)
+    );
+
+    render();
+
+}
+
+
+/* =========================================
+   PROGRESS
+========================================= */
+
+function updateProgress() {
+
+    const total = lessons.length;
+    const done = completed.length;
+    const percentage = (done / total) * 100;
+
+    document.getElementById("progressText").textContent =
+        `${done}/${total}`;
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+}
+
+
+/* =========================================
+   RESET PROGRESS
+========================================= */
+
+document.getElementById("resetBtn").onclick = () => {
+
+    const confirmReset = confirm(
+        "Are you sure you want to reset your Python lesson progress?"
+    );
+
+    if (!confirmReset) return;
+
+    completed = [];
+
+    localStorage.removeItem("codespace_python_done");
+
+    render();
+
+};
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+document.getElementById("searchInput").oninput = function() {
+
+    renderNav(this.value);
+
+};
+
+
+/* =========================================
+   MOBILE SLIDING MENU
+========================================= */
+
+function openMenu() {
+
+    sidebar.classList.add("open");
+    backdrop.classList.add("show");
+
+    document.body.classList.add("menu-open");
+
+}
+
+function closeMenu() {
+
+    sidebar.classList.remove("open");
+    backdrop.classList.remove("show");
+
+    document.body.classList.remove("menu-open");
+
+}
+
+document.getElementById("menuBtn").onclick = () => {
+
+    if (sidebar.classList.contains("open")) {
+        closeMenu();
+    } else {
+        openMenu();
+    }
+
+};
+
+backdrop.onclick = closeMenu;
+
+  // ========================================
+// PYTHON QUIZ - 20 QUESTIONS
+// ========================================
+
+const quizQuestions = [
+    {
+        question: "What is Python?",
+        options: [
+            "A programming language",
+            "An operating system",
+            "A web browser",
+            "A computer"
+        ],
+        answer: 0,
+        explanation: "Python is a popular programming language."
+    },
+    {
+        question: "Who created Python?",
+        options: [
+            "Dennis Ritchie",
+            "Guido van Rossum",
+            "James Gosling",
+            "Bjarne Stroustrup"
+        ],
+        answer: 1,
+        explanation: "Guido van Rossum created Python."
+    },
+    {
+        question: "Which symbol is used for comments?",
+        options: ["//", "/* */", "#", "<!-- -->"],
+        answer: 2,
+        explanation: "Python uses the # symbol for single-line comments."
+    },
+    {
+        question: "Which function displays output?",
+        options: ["show()", "display()", "print()", "output()"],
+        answer: 2,
+        explanation: "The print() function displays output."
+    },
+    {
+        question: "How do you create a variable?",
+        options: [
+            "int age = 18",
+            "age = 18",
+            "variable age = 18",
+            "create age = 18"
+        ],
+        answer: 1,
+        explanation: "Python allows you to create variables through assignment."
+    },
+    {
+        question: "Which data type stores whole numbers?",
+        options: ["str", "float", "int", "bool"],
+        answer: 2,
+        explanation: "The int data type stores whole numbers."
+    },
+    {
+        question: "Which data type stores decimal numbers?",
+        options: ["int", "float", "str", "bool"],
+        answer: 1,
+        explanation: "The float data type stores decimal numbers."
+    },
+    {
+        question: "What does input() do?",
+        options: [
+            "Displays text",
+            "Receives user input",
+            "Ends the program",
+            "Creates a loop"
+        ],
+        answer: 1,
+        explanation: "The input() function receives information from the user."
+    },
+    {
+        question: "Which operator is used for multiplication?",
+        options: ["+", "*", "/", "%"],
+        answer: 1,
+        explanation: "The * operator performs multiplication."
+    },
+    {
+        question: "Which operator checks equality?",
+        options: ["=", "==", "!=", ">"],
+        answer: 1,
+        explanation: "The == operator checks whether two values are equal."
+    },
+    {
+        question: "What is the correct conditional keyword?",
+        options: ["when", "if", "check", "condition"],
+        answer: 1,
+        explanation: "Python uses if to begin a conditional statement."
+    },
+    {
+        question: "Which keyword handles another condition?",
+        options: ["elseif", "otherwise", "elif", "nextif"],
+        answer: 2,
+        explanation: "Python uses elif for additional conditions."
+    },
+    {
+        question: "What does else do?",
+        options: [
+            "Repeats code",
+            "Handles the remaining condition",
+            "Creates a variable",
+            "Displays output"
+        ],
+        answer: 1,
+        explanation: "else runs when the previous conditions are false."
+    },
+    {
+        question: "Which loop repeats while a condition is true?",
+        options: ["if", "for", "while", "else"],
+        answer: 2,
+        explanation: "A while loop repeats as long as its condition is true."
+    },
+    {
+        question: "Which loop is commonly used to iterate over a sequence?",
+        options: ["if", "for", "else", "print"],
+        answer: 1,
+        explanation: "A for loop can iterate over items in a sequence."
+    },
+    {
+        question: "What does len() return?",
+        options: [
+            "The length of an object",
+            "A random number",
+            "A decimal number",
+            "A comment"
+        ],
+        answer: 0,
+        explanation: "len() returns the number of items in an object."
+    },
+    {
+        question: "Which brackets create a list?",
+        options: ["()", "{}", "[]", "<>"],
+        answer: 2,
+        explanation: "Square brackets [] are used to create a list."
+    },
+    {
+        question: "Which keyword defines a function?",
+        options: ["function", "define", "def", "func"],
+        answer: 2,
+        explanation: "Python uses def to define a function."
+    },
+    {
+        question: "What does return do in a function?",
+        options: [
+            "Repeats the function",
+            "Sends a value back",
+            "Deletes a variable",
+            "Prints a message"
+        ],
+        answer: 1,
+        explanation: "return sends a result back from a function."
+    },
+    {
+        question: "Which value represents True?",
+        options: ["true", "TRUE", "True", "1True"],
+        answer: 2,
+        explanation: "Python uses True with a capital T."
+    }
+];
+
+  // ========================================
+// QUIZ VARIABLES
+// ========================================
+
+let currentQuestion = 0;
+let quizScore = 0;
+let quizFinished = false;
+let answered = false;
+
+
+// ========================================
+// OPEN QUIZ
+// ========================================
+
+function showQuiz() {
+    currentView = "quiz";
+    currentQuestion = 0;
+    quizScore = 0;
+    quizFinished = false;
+    answered = false;
+
+    // The lesson container in this page is named "lesson", not "lessonArea".
+    lessonEl.style.display = "none";
+
+    const quizArea = document.getElementById("quizArea");
+    quizArea.style.display = "block";
+
+    renderQuiz();
+}
+
+
+// ========================================
+// DISPLAY QUIZ QUESTION
+// ========================================
+
+function renderQuiz() {
+    const quizArea = document.getElementById("quizArea");
+
+    if (!quizArea) return;
+
+    if (currentQuestion >= quizQuestions.length) {
+        showQuizResults();
+        return;
+    }
+
+    const q = quizQuestions[currentQuestion];
+
+    quizArea.innerHTML = `
+        <div class="quiz-stage">
+            <div class="stage-light"></div>
+
+            <div class="quiz-topline">
+                <div class="quiz-kicker">🐍 Python Challenge</div>
+                <div class="quiz-score-pill">Score: ${quizScore}</div>
+            </div>
+
+            <div class="quiz-progress-track">
+                <div class="quiz-progress-value"
+                     style="width: ${(currentQuestion / quizQuestions.length) * 100}%">
+                </div>
+            </div>
+
+            <p class="quiz-question-number">
+                Question ${currentQuestion + 1} of ${quizQuestions.length}
+            </p>
+
+            <div class="quiz-mascot">
+                <span class="snake" id="snakeFace">🐍</span>
+                <p class="quiz-mascot-text" id="snakeMessage">You can do it!</p>
+            </div>
+
+            <h2 class="quiz-question">${escapeHTML(q.question)}</h2>
+
+            <div class="quiz-options">
+                ${q.options.map((option, index) => `
+                    <button class="quiz-option"
+                            onclick="answerQuiz(${index})"
+                            id="option${index}">
+                        <span class="option-letter">
+                            ${String.fromCharCode(65 + index)}
+                        </span>
+                        ${escapeHTML(option)}
+                    </button>
+                `).join("")}
+            </div>
+
+            <div id="quizFeedback" class="quiz-feedback">
+                Choose the correct answer to continue.
+            </div>
+
+            <div class="quiz-controls">
+                <button class="quiz-next"
+                        id="nextQuestionBtn"
+                        onclick="nextQuizQuestion()"
+                        disabled>
+                    Next Question →
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+
+// ========================================
+
+// CHECK ANSWER
+// ========================================
+
+function answerQuiz(selected) {
+    if (answered) return;
+
+    answered = true;
+
+    const q = quizQuestions[currentQuestion];
+    const correct = selected === q.answer;
+
+    const mascot = document.getElementById("snakeFace");
+    const message = document.getElementById("snakeMessage");
+    const feedback = document.getElementById("quizFeedback");
+    const nextButton = document.getElementById("nextQuestionBtn");
+
+    const options = document.querySelectorAll(".quiz-option");
+
+    options.forEach((button, index) => {
+        button.disabled = true;
+
+        if (index === q.answer) {
+            button.classList.add("correct");
+        }
+
+        if (index === selected && !correct) {
+            button.classList.add("wrong");
+        }
+    });
+
+    if (correct) {
+        quizScore++;
+
+        mascot.textContent = "🐍";
+        mascot.classList.remove("angry");
+        mascot.classList.add("happy");
+        message.textContent = "HAPPY! Great job! 🎉";
+        feedback.classList.add("good");
+        feedback.classList.remove("bad");
+
+        feedback.innerHTML = `
+            <div class="correct-feedback">
+                <strong>Correct Answer!</strong>
+                <p>${escapeHTML(q.explanation)}</p>
+            </div>
+        `;
+
+        mascot.classList.add("happy");
+
+    } else {
+        mascot.textContent = "🐍";
+        mascot.classList.remove("happy");
+        mascot.classList.add("angry");
+        message.textContent = "Oh no! Try again! 😠";
+        feedback.classList.add("bad");
+        feedback.classList.remove("good");
+
+        feedback.innerHTML = `
+            <div class="wrong-feedback">
+                <strong>Not quite right!</strong>
+                <p>${escapeHTML(q.explanation)}</p>
+            </div>
+        `;
+
+        mascot.classList.add("angry");
+    }
+
+    nextButton.disabled = false;
+    nextButton.textContent =
+        currentQuestion === quizQuestions.length - 1
+        ? "See Results 🏆"
+        : "Next Question →";
+}
+
+
+// ========================================
+// NEXT QUESTION
+// ========================================
+
+function nextQuizQuestion() {
+    if (!answered) return;
+
+    currentQuestion++;
+    answered = false;
+
+    renderQuiz();
+}
+
+
+// ========================================
+// QUIZ RESULTS
+// ========================================
+
+function showQuizResults() {
+    quizFinished = true;
+
+    const percentage = Math.round(
+        (quizScore / quizQuestions.length) * 100
+    );
+
+    const passed = quizScore >= 15;
+    const quizArea = document.getElementById("quizArea");
+
+    quizArea.innerHTML = `
+        <div class="quiz-stage">
+            <div class="stage-light"></div>
+
+            <div class="quiz-result">
+                <div class="result-mascot">
+                    ${passed ? "🐍🎉" : "🐍"}
+                </div>
+
+                <h1>${passed ? "Amazing Work!" : "Keep Practicing!"}</h1>
+
+                <p class="result-subtitle">
+                    ${passed
+                        ? "The Python snake is proud of you!"
+                        : "Don't give up. Review the lessons and try again!"}
+                </p>
+
+                <div class="quiz-score-number">
+                    ${quizScore} / ${quizQuestions.length}
+                </div>
+
+                <h2>${percentage}%</h2>
+
+                <p class="${passed ? "quiz-pass" : "quiz-fail"}">
+                    ${passed ? "🏆 PASSED!" : "📚 NOT PASSED YET"}
+                </p>
+
+                <div class="quiz-controls" style="justify-content:center; gap:12px; flex-wrap:wrap;">
+                    <button class="quiz-retry" onclick="retakeQuiz()">
+                        Try Again
+                    </button>
+
+                    <button class="quiz-retry" onclick="backToLessons()">
+                        Back to Lessons
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    if (passed) {
+        launchConfetti();
+    }
+}
+
+
+// ========================================
+
+// RETAKE QUIZ
+// ========================================
+
+function retakeQuiz() {
+    currentQuestion = 0;
+    quizScore = 0;
+    quizFinished = false;
+    answered = false;
+
+    renderQuiz();
+}
+
+
+// ========================================
+// BACK TO LESSONS
+// ========================================
+
+function backToLessons() {
+    currentView = "lesson";
+
+    document.getElementById("quizArea").style.display = "none";
+    lessonEl.style.display = "block";
+
+    render();
+}
+
+
+// ========================================
+// CONFETTI EFFECT
+// ========================================
+
+function launchConfetti() {
+    const colors = [
+        "#38bdf8",
+        "#818cf8",
+        "#a78bfa",
+        "#34d399",
+        "#facc15"
+    ];
+
+    for (let i = 0; i < 60; i++) {
+        const confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.animationDuration =
+            (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 4000);
+    }
+}
+
+
+// ========================================
+// INITIALIZE PAGE
+// ========================================
+
+render();
+
+  function goHome() {
+    window.location.href = "index.html";
+  }
+
+    </script>
+</body>
+</html>
