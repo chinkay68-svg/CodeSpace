@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSpace - Account</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0b0f17;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .account-box {
+            width: 100%;
+            max-width: 400px;
+            background: #111824;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #263449;
+        }
+
+        h1 {
+            text-align: center;
+            color: #60a5fa;
+        }
+
+        p {
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #0b0f17;
+            color: white;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .switch-btn {
+            background: transparent;
+            color: #60a5fa;
+        }
+
+        #message {
+            font-size: 14px;
+            margin-top: 15px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="account-box">
+
+    <h1>CodeSpace</h1>
+    <p id="subtitle">Create your learner account</p>
+
+    <form id="accountForm">
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email address"
+            autocomplete="email"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password (at least 6 characters)"
+            autocomplete="new-password"
+            minlength="6"
+            required
+        >
+
+        <button type="submit" id="submitBtn">
+            Create Account
+        </button>
+
+    </form>
+
+    <button class="switch-btn" id="switchBtn" type="button">
+        Already have an account? Log in
+    </button>
+
+    <p id="message" role="status"></p>
+
+    <button type="button" onclick="location.href='index.html'">
+        Back to Home
+    </button>
+
+</div>
+
+<script type="module">
+
+import { auth } from "./firebase.js";
+
+import {
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const form = document.getElementById("accountForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const submitBtn = document.getElementById("submitBtn");
+const switchBtn = document.getElementById("switchBtn");
+const subtitle = document.getElementById("subtitle");
+const message = document.getElementById("message");
+
+let isRegistering = true;
+
+switchBtn.addEventListener("click", () => {
+
+    isRegistering = !isRegistering;
+
+    submitBtn.textContent = isRegistering
+        ? "Create Account"
+        : "Log In";
+
+    subtitle.textContent = isRegistering
+        ? "Create your learner account"
+        : "Welcome back to CodeSpace";
+
+    switchBtn.textContent = isRegistering
+        ? "Already have an account? Log in"
+        : "Don't have an account? Register";
+
+    passwordInput.autocomplete = isRegistering
+        ? "new-password"
+        : "current-password";
+
+    message.textContent = "";
+});
+
+form.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    submitBtn.disabled = true;
+    message.textContent = "Please wait...";
+
+    try {
+
+        if (isRegistering) {
+
+            await createUserWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            message.textContent = "Account created successfully!";
+
+        } else {
+
+            await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            message.textContent = "Login successful!";
+
+        }
+
+        window.location.href = "index.html";
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    } finally {
+
+        submitBtn.disabled = false;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
